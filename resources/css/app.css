@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+[x-cloak] {
+    display: none !important;
+}
+
+@layer base {
+    html {
+        font-size: 16px;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-kertas text-tinta font-sans text-base antialiased selection:bg-tanah/35 selection:text-tinta;
+    }
+
+    h1, h2, h3 {
+        @apply font-serif tracking-tight text-tinta;
+    }
+}
+
+@layer components {
+    .editorial-rule {
+        @apply border-t border-kertas-garis;
+    }
+
+    .surface-card {
+        @apply bg-kertas-putih border border-kertas-garis rounded-2xl shadow-buku;
+    }
+
+    .surface-card-flat {
+        @apply bg-kertas-putih border border-kertas-garis rounded-xl;
+    }
+
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl bg-pinus px-6 py-3 text-base font-bold text-white shadow-sm transition-all hover:bg-pinus-dark hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-pinus focus-visible:ring-offset-2 focus-visible:ring-offset-kertas;
+    }
+
+    .btn-secondary {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-kertas-garis bg-kertas-putih px-6 py-3 text-base font-bold text-tinta shadow-sm transition-all hover:border-pinus hover:bg-pinus-soft/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-pinus focus-visible:ring-offset-2 focus-visible:ring-offset-kertas;
+    }
+
+    .btn-accent {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl bg-tanah px-6 py-3 text-base font-extrabold text-tinta shadow-sm transition-all hover:bg-[#F7B546] hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-tanah-tua focus-visible:ring-offset-2 focus-visible:ring-offset-kertas;
+    }
+
+    .input-editorial {
+        @apply w-full rounded-xl border border-kertas-garis bg-kertas-putih px-4 py-3 text-base font-medium text-tinta placeholder:text-tinta-abu/70 focus:border-pinus focus:ring-2 focus:ring-pinus/20;
+    }
+
+    .bookshelf-plank {
+        @apply border-b-8 border-[#C8A679] rounded-b;
+    }
+}

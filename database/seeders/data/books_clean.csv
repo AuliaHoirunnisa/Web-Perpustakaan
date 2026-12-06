@@ -1,0 +1,439 @@
+kode_buku,isbn,judul,penulis,penerbit,tahun_terbit,kategori,no_panggil,stok
+20250001,97860274313938,Sebuah Pekerjaan Bernama Ayah,Ida S. Widiyanti,PT Arga Tilanta,2018,Parenting,800 IDA s,1
+20250002,9789792798821,Sentaro,F. Fujiko,PT. Elex Media Komputindo,2011,Non-Fiksi,503 FUJ s,1
+20250003,9786021128763,Gold Waterfall,Fatrikiesa Kartika Aranta,Muffin Graphics,2014,Komik,800 PAT g,1
+20250004,9786022424741,Misteri Ombak Foughville,Ayesha Kamila Rafifah,DAR! Mizan,2014,Fiksi,800 AYE m,1
+20250005,9786022427735,Stranded Cerita Dari Pulau Tak Berpenghuni,Oryza Sativa Apriyani,DAR! Mizan,2015,Fiksi Indonesia,800 ORY s,1
+20250006,9786029329452,Kemil Vs Putri,Darryl Khalid Aulia,Muffin Graphics,2013,Komik,741.5 DAR k,1
+20250007,9786023674442,Master Drone,Citra Mustikawati,Muffin Graphics,2017,Komik,741.5 CIT m,1
+20250008,9786023671113,Gudang Tua Misterius,Assyifa S. Arum,Muffin Graphics,2015,Komik,741.5 ASS g,1
+20250009,9786029329674,Demi Cake,Alfanisqi Brillianti,Muffin Graphics,2013,Komik,741.5 ALF d,1
+20250010,9786022202448,Si Juki Seri Keroyokan #6,Faza Meonk,PT. Bukune Kreatif Cipta,2017,Komik,741.5 FAZ s,1
+20250011,8786021128527,Agen Kucing,Bagas Salih Maritoala,Muffin Graphics,2014,Komik,741.5 BAG a,1
+20250012,9786023672516,Restoran Laba-Laba,Assyifa S. Arum,Muffin Graphics,2014,Komik,741.5 ASS r,1
+20250013,9786023672301,Haunted House,Jauzha Jewel,DAR! Mizan,2016,Fiksi,741.5 DAU h,1
+20250014,9786021128268,Teka Teki Rumah Hantu,Muthia Fadhila Khairunnisa,Muffin Graphics,2015,Komik,741.5 MUT t,1
+20250015,9786022202004,Si Juki Seri Keroyokan #2,Faza Meonk,Bukune Kreatif Cipta,2016,Komik,714.5 FAZ s,1
+20250016,9786022427858,Mysterious Market,Muhammad Rafid Nadhif Rizqullah,DAR! Mizan,2015,Fiksi Indonesia,800 MUH m,1
+20250017,9786023674268,Festival Serigala,Citra Mustikawati,Muffin Graphics,2017,Komik,741.5 CIT f,1
+20250018,9786022425922,Sahabat Kura-Kura,Queen Aura,DAR! Mizan,2015,Fiksi,800 QUE s,1
+20250019,9786022421719,Surat Misterius,Salsabila Amanda Dewi,DAR Mizan,2015,Fiksi,800 SAL s,1
+20250020,9786022424017,Gerhana Pasti Berlalu,Kanita Desfara Adzani,DAR Mizan,2014,Fiksi,800 KAN g,1
+20250021,9786022422877,The Future Self Petualangan Meraih Impian,Ayesha Kamila Rafifah,DAR! Mizan,2013,Fiksi,800 AYE t,1
+20250022,9789790668393,Mom Is My Angel,Marwah Azmita,DAR Mizan,2015,Fiksi,800 MAR m,1
+20250023,9786023670253,Tangisan Dari Dasar Laut,Assyifa S. Arum,Muffin Graphics,2015,Komik,741.5 ROM t,1
+20250024,9786021128466,Pedas,Farah Nadia Putri,Muffin Graphics,2014,Komik,741.5 PAR p,1
+20250025,9786022422303,The Ocean Girls,Tasnima Ranti Weningtyas,DAR! Mizan,2013,Komik,741.5 TAS t,1
+20250026,9786022420996,London I'm Coming,Nala Alya Faradisa,DAR! Mizan,2013,Fiksi,800 NAL l,1
+20250027,9786023673001,Denting Bel Tengah Malam,Assyifa S. Arum,Muffin Graphics,2014,Komik,741.5 ASS d,1
+20250028,9789790669239,Aksi Seru Bizass,Amalinda Zhafirani Nabila,DAR Mizan,2012,Fiksi,800 AMA a,1
+20250029,9786022427551,Petualangan di Dunia Binatang,Syifa Nabila Yuhirman,DAR! Mizan,2015,Fiksi,800 SYI p,1
+20250030,9789790665200,Moonlight : Penginapan Misterius,Dityaning Presvianti Putri,DAR! Mizan,2011,Fiksi,800 DIT m,1
+20250031,9786022422181,Mimpi-Mimpi Lura,Litami Ichda Ramadhanty,DAR Mizan,2013,Fiksi,800 UTA m,1
+20250032,9786022421528,The Dozen Dice,Hanifa Sekar Deanty,DAR Mizan,2013,Fiksi,800 HAN t,1
+20250033,9786022202530,Si Juki Seri Keroyokan #7,Faza Meonk,PT. Bukune Kreatif Cipta,2017,Komik,741.5 FAZ s,1
+20250034,9789790668416,Never Give Up,Alfatira Gema,DAR! Mizan,2014,Fiksi Indonesia,800 ALF n,1
+20250035,9786023674091,Online Shop Misterius,Assyifa S. Arum,Muffin Graphics,2015,Fiksi,800 ASS o,1
+20250036,9786022420590,Hari-hari Ketty,Salma Izzannutuha,DAR! Mizan,2013,Fiksi,800 SAL h,1
+20250037,9789790669628,Happy Camp,Wanda Amyra Mayshara,DAR! Mizan,2014,Fiksi Indonesia,800 WAN h,1
+20250038,9786023672608,Pantangan Drakula,Citra Mustikawati,Mizan Media Utama,2016,Komik,741.5 CIT p,1
+20250039,9786026940728,Osis Girl & Troublemarket,Aqilah Tisalbilah,PT Bumi Semesta Media,2017,Fiksi Indonesia,800 AQI o,1
+20250040,9786023674367,Misteri Gerbang Tua,Citra Mustikawati,Muffin Graphics,2017,Komik,741.5 CIT m,1
+20250041,9786022427971,Go! Ragil Go!,Aliasnaik,DAR! Mizan,2015,Komik,741.5 ALI w,1
+20250042,9786022425878,Malaikat Penjaga Rel,Fayanna Ailisha Davianny,DAR! Mizan,2014,Fiksi,800 FAY m,1
+20250043,9786022426424,Monster Mochi,Nafisah Kidung Rembulan,DAR! Mizan,2015,Fiksi,800 MAF m,1
+20250044,9786029329216,Alien Attack,Hasan Muhammad Al Fatih,Muffin Graphics,2012,Komik,741.5 HAS a,1
+20250045,9786022420576,Konnichiwa,Aisya Nadhira Kresnanda,DAR Mizan,2013,Fiksi,800 AIS k,1
+20250046,9786022422310,The Dream Land,Ardelia Parahita Faza,DAR! Mizan,2013,Fiksi,800 ARD t,1
+20250047,9786022202028,Ngampus Buka-Bukaan Aib Mahasiswa,Faza Meonk,PT. Bukune Kreatif Cipta,2016,Komik,741.5 PAZ n,1
+20250048,9797806642,Tuan Kentut,FX Rudy Gunawan,Bagas Media,2013,Fiksi,800 RUD t,1
+20250049,9786023670383,Malam Keramat,Kyla Zhahra Ravenska,Muffin Graphics,2015,Fiksi,800 KYL m,1
+20250050,9786023674084,Drama Queen,Assyifa S. Arum,Muffin Graphics,2017,Komik,741.5 ASS d,1
+20250051,9786029329032,Puisi Untuk Presiden,Qurrota Aini,Muffin Graphics,2011,Komik,741.5 QUR p,1
+20250052,9786022421658,Adventure Of The Cake,Fatimah Azzahra,DAR! Mizan,2013,Fiksi,800 FAT a,1
+20250053,9786028851954,My Sweet Smile,Qonita,PT Lingkar Pena Kreativa,2011,Fiksi,800 QON m,1
+20250054,9786022422822,Little Ballerina 3,Muthia Fadhila Khairunnisa,DAR! Mizan,2013,Fiksi,800 MUT C,1
+20250055,9786022421023,The Royal Secret,Tasnima Ranti Weningtyas,DAR Mizan,2013,Fiksi,800 TAS t,1
+20250056,9786022423577,Rahasia Huruf T,Shoffiya Lukman,DAR! Mizan,2014,Fiksi,800 SHO r,1
+20250057,9786022423157,My Best Friends Vs My New Friends,Naura Fitri Andini,DAR Mizan,2013,Fiksi,800 MAU m,1
+20250058,9786027690677,Menari Bersama Hiu,Sri Wahyuti,Tiga Serangkai,2013,Fiksi,800 SRI m,1
+20250059,9786020300337,Akankah Kentut Menghancurkan Bumi?,Glenn Murphy,PT Gramedia Pustaka Utama,2013,Fiksi,800 GLA a,1
+20250060,9786027999060,Rumah Kardus,Hamidah Zundus,Zettu,2013,Fiksi,800 HAM r,1
+20250061,9786023673957,Monster Balok,Citra Mustikawati,Muffin Graphics,2017,Komik,741.5 CIT m,1
+20250062,9786023670666,Darko: New School,Assyifa S. Arum,Muffin Graphics,2015,Komik,741.5 ASS n,1
+20250063,9789791411189,"Namaku, Grace Aja!",Charise Mericle Harper,Atria,2008,Fiksi,800 CHA n,1
+20250064,9786020287140,Si Juki Lika-Liku Anak Kos!,Faza Meonk,PT. Elex Media Komputindo,2016,Komik,741.5 PAZ s,1
+20250065,9786023673285,Gravitasi Nol,Citra Mustikawati,Muffin Graphics,2017,Komik,741.5 CIT g,1
+20250066,9786023670161,Vampir Ompong,Vianna Natawidjaja,Muffin Graphics,2015,Komik,741.5 VIA v,1
+20250067,9786022421610,Congklak Misterius,Rane Kiran Anjali,DAR! Mizan,2014,Fiksi,800 RAN s,1
+20250068,9786022201217,Si Juki Seri Keroyokan #3,Faza Meonk,PT. Bukune Kreatif Cipta,2017,Komik,741.5 FAZ s,1
+20250069,9786029329247,Magic Piano,Ramya Hayasrestha Sukardi,Muffin Graphics,2013,Komik,741.5 RAM m,1
+20250070,9786022420330,Brother,Aulia Oktadiputri,DAR! Mizan,2012,Fiksi,800 AUL b,1
+20250071,9786023674893,Koki Cilik,Citra Mustikawati,Muffin Graphics,2018,Komik,741.5 CIT k,1
+20250072,9786027816824,Cooking Battle,Dias Nuryamsi,Noura Books,2013,Fiksi,800 DIA c,1
+20250073,9789790669586,The Wonderland,Sharfina Anisa Eka Putri,DAR! Mizan,2012,Fiksi,800 SHA t,1
+20250074,9786027999602,Si Gemblong,Rizqi Nur Afifah,Zettu,2013,Fiksi,800 RIZ s,1
+20250075,9786022422988,Annabelle New School,Tania Rafli,DAR! Mizan,2013,Fiksi,800 TAN a,1
+20250076,9786022424772,Misteri Tangisan Tengah Malam,Dheanata Annoraputri,DAR! Mizan,2014,Fiksi,800 DHE m,1
+20250077,9786022422549,Memancing Bulan,Farah Najwa Madiena,DAR! Mizan,2013,Fiksi,800 FAR m,1
+20250078,9786027816503,The Lost Treasure,Adhisa Fathirisari Putri,Noura Books,2013,Fiksi,800 ADH t,1
+20250079,9786027870680,Ms Right and Mr Wrong,Alya Noor Aminah Saleh,DAR! Mizan,2014,Fiksi,800 ALY m,1
+20250080,979396740-4,"Kumpulan Pribahasa, Pantun dan Puisi",Citra Budayawati,Tim Sandro Jaya,,Non-Fiksi,800 CIT k,1
+20250081,9786022423706,Misteri Cermin Pengisap,Hanifah Budhiyanto,DAR! Mizan,2014,Fiksi,800 HAN m,1
+20250082,9786022425304,My Inspiration,Relani Fevtyana,DAR! Mizan,2015,Fiksi,800 REL m,1
+20250083,9786023670116,Gang Samad Vol. 2 Teror Arwah Centil,Assyifa S. Arum,Muffin Graphics,2015,Komik,741.5 ASS 9,1
+20250084,9786022422839,The Secret Of Detya 2: Back To The Secret,Kanita Desfara Adzani,DAR! Mizan,2013,Fiksi,800 KAN b,1
+20250085,9789790667723,The Secret Of Detya,Kanita Desfara Adzani,DAR! Mizan,2011,Fiksi,800 KAN t,1
+20250086,9789790845909,Detektif Hijrah,Zulfairy,Tiga Ananda,2011,Fiksi,800 ZUL d,1
+20250087,9786027999343,Sepatu Kaca,Anisah Ishaura,Zettu,2013,Fiksi,800 ANI s,1
+20250088,9786022420224,The Secret House,Lisa Nurfaizah Rosyadi,DAR! Mizan,2013,Fiksi,800 LIS r,1
+20250089,9786022428381,Misteri Ayam Ketawa,Syamsa Hawa,DAR! Mizan,2015,Fiksi,800 SYA m,1
+20250090,9786022421672,Misteri Bunga Matahari,Erna Fitrini,DAR! Mizan,2013,Fiksi,800 ERN m,1
+20250091,9786022573593,Penculikan Ratu Lebah,Tedi Siswoko,Tiga Serangkai,2013,Fiksi,800 TED p,1
+20250092,9786022421139,Au Revoir,Humaira Phinata Zahra,DAR! Mizan,2013,Fiksi,800 HUM a,1
+20250094,9786022202677,Si Juki Seri Keroyokan #9,Faza Meonk,PT. Bukune Kreatif Cipta,2018,Komik,741.5 FAZ s,2
+20250095,9789790667914,Arti Sahabat,Fattiyah Hamasah,DAR! Mizan,2014,Fiksi,800 RAT a,1
+20250096,9786022422815,White Angel,Jonea Christie,DAR! Mizan,2014,Fiksi,800 JON w,1
+20250097,9786022422860,Ghost Hantu yang Penakut,Fatimah Azzahra,DAR! Mizan,2013,Fiksi,800 FAT g,1
+20250098,9799896274,Ummi Ciumlah Surgamu,Endhiq Anang Pamungkas,Arina,2006,Parenting,800 END u,1
+20250099,979380212X,Do'a Katie Terkabul,Rasyid Akbar,Bestari Kids,2011,Fiksi,800 RAS d,1
+20250101,9789797743307,Itik Buruk Rupa,Tim AMA,AMA,2009,Fiksi,800 TIM i,1
+20250102,9789790633889,Phoenix Burung Api yang Sakti,Usman,Zikrul Hakim,2012,Fiksi,500 USM p,1
+20250103,9789790633926,Naga Ular Besar yang menyemburkan Api,Usman,Zikrul Hakim,2012,Fiksi,500 USM n,1
+20250104,6027674083,Si Monyet & lumba-lumba,Chandra Imam Dusyah,Pustaka Sandro Jaya,2016,Fiksi,800 CHA s,11
+20250106,9789790180482,The Shooting Star,Arleen Amidjaja,Tiga serangkai,2007,Fiksi,800 ARL t,1
+20250107,60290031084,100 Fakta Unik Dunia Hewan,Ary Vrhaz,Anak Kita,2013,Zoologi,500 ARY f,1
+20250108,9789790638648,Buaya Si Seram yang Sayang Anak,Arfan Alfayyad,Zikrul Hakim,2013,Fiksi,800 ARF b,1
+20250109,9789790843899,Ramalan Tokek,Sjamsu Dradjad,PT Tiga Serabgkai Pustaka Mandiri,2012,Fiksi,800 SJA r,1
+20250110,9789790638730,Singa Raja Padang Rumput,Setiawan G. Sasongko,Nectar,2013,Fiksi,500 SET l,1
+20250111,9789796105687,Jarimagic Penambahan dan Pengurangan,M. Fajar Auliya,Pustaka Widyatama,2012,Edukasi,510 FAJ j,1
+20250112,9789790660977,Aluddin dan Lampu Jenaka,Zulfairy,DAR! Mizan,2010,Fiksi,800 ZUL a,1
+20250113,9796376822,Rahasia Semut,Izumi Nihonyanagi,PT Elex Media Komputindo,1995,Zoologi,595.7 HOR r,1
+20250115,9786026250766,Lantunan Zikir di Malam Maulid,Peserta didik SMPIT RJ,Interlude,2017,Filsafat Agama,800 SMP L,1
+20250118,9797988058,Kumpulan Dongeng Kerajaan,Arleen A,PT Bhuana Ilmu Komputer,2011,Fiksi,800 ARL k,1
+20250119,9793802146,Koko yang Cerdik,Rasyid Akbar,Bestari Kids,2007,Fiksi,800 RAS k,1
+20250120,616120022,Pertarungan Dinosaurus,You Seong Choi,PT Gramedia Pustaka Utama,,Fiksi,510 CHO p,1
+20250121,9792104917,Wortel,Kanisius,Kanisius,2006,Non-Fiksi,635.1 BAM w,1
+20250124,9789791895705,Cara Mudah Mendidik Anak Dengan Hukum Positif,Suharjan,-,,Parenting,300 SUH c,1
+20250125,9786029211177,Syubhat Seputar Shalat,Abu Zahwa,Tinta Medina,2012,Filsafat Agama,297 ABU s,1
+20250126,9789791349239,The Water Castle,Amidjadja Arleen,PT. Wortel Books,2009,Fiksi,800 ARL t,1
+20250127,9791471924,Berkreasi Dengan Paper Quilling,Stephani,Demedia Pustaka,2010,Non-Fiksi,745.5 STE b,1
+20250128,9789790848047,Bangau dan Buaya Telaga,Sjamsu Dradjad,Tiga Ananda,2012,Fiksi,800 SJA b,1
+20250129,9789792292329,3D Alam Liar,Starke John,PT. Gramedia Pustaka Utama,2013,Zoologi,500 JOHN t,1
+20250130,9789790632326,Komodo Dinosaurus yang Masih Hidup,Dioryza Intan,Bestari Kids,2011,Zoologi,500 DIO k,1
+20250132,978979385898,Kupas Tuntas Puasa Ramadhan,Muhammad Khozin,Himmah Media,2009,Filsafat Agama,297 MUH k,1
+20250133,9786028728133,Bim Salabim,Kiun Sui,Penerbit Indonesi Cerdas,2011,Non-Fiksi,,1
+20250135,9791273545,Saat Berharga Untuk Anak Kita,Mohammad Fauzil Adhim,Pro-U Media,2009,Parenting,800 MUH s,1
+20250136,9799112230,MASTERKID Perkalian dan Pembagian Bersusun,Dita Anggraini,Quantum Ilmu,2013,Non-Fiksi,510 DIT m,1
+20250138,9793802111,Gara-gara Jorok,Rasyid Akbar,Bestari Buana Murni,2011,Fiksi,800 RAS g,1
+20250139,9792622152,The Story of Many Colours: Bintang Emas a Golden Star,Amidjadja Arleen,Bestari Kids,2006,Fiksi,800 ARL t,1
+20250140,9790820410,Asyiknya Mendongeng dengan Boneka Jari,Vlorenia Octavyani,Demedia Pustaka,2011,Fiksi,,1
+20250141,9789797882143,"Halo, Didi Dinosaurus",Nurul Ihsan,PT Penebar Swadaya,2008,Fiksi,800 NUR h,1
+20250142,9789790451315,"Holly, Pengasuh Baru Jimmy",Sheryl Berk,Tiga Serangkai,2008,Fiksi,800 SHE h,1
+20250143,978380209X,Musang yang Licik,Johnny Rinaldi,Bestari Jakarta,2007,Fiksi,800 JOHN m,1
+20250144,9789790848054,Laba-laba Penyelamat,Sjamsu Dradjad,PT. Tiga Serangkai Pustaka Mandiri,2012,Fiksi,800 SJA l,1
+20250145,9786021595008,Resep Anti Gagal Donat Unik dan Lucu,A. Yahya Hastuti,Padi,2013,Non-Fiksi,641.815 YAH r,1
+20250146,9793802235,Copo yang Sombong,Rasyid Akbar,Bestari,2007,Fiksi,028.5 RAS c,1
+20250147,9789792714722,Predator - Buaya Nil,Koen Setyawan,PT. Elex Media Komputindo,2007,Zoologi,500 KOE b,1
+20250148,9789790842847,Malik dan Kebab Persahabatan,Bambang Trim,Tiga Serangkai,2010,Fiksi,800 BAM m,1
+20250152,9789790638709,Kobra Si Raja Bisa,Setiawan G. Sasongko,Nectar,2014,Zoologi,500 SET c,1
+20250153,9789790631182,Stegosaurus Si Kadal Berlempeng,Hasna Nelfia,Bestari Kids,2010,Zoologi,500 HAS s,1
+20250154,9789790631168,Iguanodon Si Gigi Iguana,Hasna Nelfia,Bestari Kids,2010,Zoologi,500 HAS i,1
+20250155,9789790631205,Velociraptor Si Pelari Kencang,Hasna Nelfia,Bestari KIds,2010,Zoologi,500 HAS v,1
+20250156,9791513430,Memahami Untuk Membasmi,Komisi Pemberantasan Korupsi,Komisi Pemberantasan Korupsi,2006,Non-Fiksi,141 KPK m,1
+20250157,9799637783,Petunjuk Mudah Untuk Langsing,Rusdi,Garailmu,2009,Non-Fiksi,613 Rus p,1
+20250159,9790100043,Teori Motivasi & Pengukurannya: Analisis di Bidang Pendidikan,Hamzah B. Uno,PT. Bumi Aksara,2011,Non-Fiksi,370.154 HAM t,1
+20250161,9793862041,Ada Apa dengan Wanita,Jefri Al-Bukhori,Al-Mawardi,2005,Non-Fiksi,297 JEF a,1
+20250162,9792091459,Phytagoras,Xiong Pang Kim,PT. Elex Media Komputindo,2006,Non-Fiksi,925.1 PAN P,1
+20250163,9796895129,Materi dan Pembelajaran Bahasa Indonesia SD,Puji Santosa,Universitas Terbuka,2006,Non-Fiksi,49922107,1
+20250164,9789798433290,Cooperative Learning: Efektivitas Pembelajaran Kelompok,Isjoni,ALFABETA,2010,Non-Fiksi,371.3 ISJ c,1
+20250167,9786028479103,Cooperative Learning,Agus Suprijono,Pustaka Pelajar,2009,Non-Fiksi,AGU c,1
+20250170,9796956454,Metodelogi Penelitian,W. Gulo,PT. Gramedia Pustaka Utama,2007,Non-Fiksi,370.154 GUL m,1
+20250173,9796025639,Konsep Dasar IPS,Nursid Sumaatmadja,Pusat Penerbitan Universitas Terbuka,2006,Non-Fiksi,372.83 NUR k,1
+20250174,97860022790921,Panduan Terlengkap Pramuka,Lukman Santoso,Buku Biru,2014,Non-Fiksi,369.43 SAN P,1
+20250175,9799561256,Model Pembelajaran,Hamzah B. Uno,BMT. Nurul Jannah,2012,Non-Fiksi,370 HAM m,1
+20250178,9795186973,Proses Belajar Mengajar di Sekolah,B. Suryosubroto,PT. Rineka Cipta,2002,Non-Fiksi,371.3 SUR p,1
+20250181,9789790027343,Budidaya Lele Dengan Sistem Total Akuakultur,Estu Nugroho,Penebar Swadaya,2017,Non-Fiksi,EST b,1
+20250182,9796862182,Seri Makanan Favorit Steak,Faiza Hermain,PT. Gramedia Pustaka Utama,2005,Non-Fiksi,FAI s,1
+20250183,9789792226935,Kue Kering Populer,Sisca Soewitomo,PT. Gramedia Pustaka Utama,2007,Non-Fiksi,SIS k,1
+20250184,9792801088,Selayang Pandang Lampung,Giyarto,PT. Intan Pariwara,2009,Non-Fiksi,910 GIY s,1
+20250185,9797363635,Mengenal dan Bertanam Anggrek,Sugeng Sri Lestari,CV. Aneka Ilmu,1985,Non-Fiksi,635 SUG m,1
+20250186,9797445070,Betenak Ayam Jawa Super,Suparman,Ganeca Exact,2006,Non-Fiksi,636.5 SUB b,1
+20250187,9789799415677,Mengembangkan Usaha Bengkel,Ferdiansyah,CV. Wanda Putra Persada,2015,Non-Fiksi,629 FER n,1
+20250188,9789790025875,Ayam Elba Kampung Petelur Super,Syahrul Kholis,Penebar Swadaya,,Non-Fiksi,636.5 SYA a,1
+20230001,9786024462789,Manajemen dan Etika Perkantoran,Wildan Zulkarnain,PT. Remaja Rosdakarya,2018,Non-Fiksi,651.3 WIL m,1
+20230002,9786020339030,Teknik Mengelola Produk dan Merek,Christina Ariadne Sekar Sari,PT. Gramedia Pustaka Utama,2017,Non-Fiksi,670 CHR t,1
+20230003,9789792903461,Manajemen Sumber Daya Manusia,Ike Kusdyah Rachmawati,C. V Andi Offset,2008,Non-Fiksi,658.3 IKE m,1
+20230004,9796232440500,Berpikir dan Bertindak Layaknya Pemimpin Sejati,Tia Prasyantiani,Psikologi Corner,2020,Non-Fiksi,153.8 TIA b,1
+20230005,9786234003990,Buku Pintar Manajemen Sumber Daya Manusia,Nanang Tegar,Anak Hebat Indonesia,2023,Non-Fiksi,658.3 NAN b,1
+20230006,9786237498513,Manajemen Usaha Kecil dan Menengah,Hery,Gava Media,2020,Non-Fiksi,658.02 HER m,1
+20230007,9786028856904,Manajemen Sumber Daya Manusia,Yani,Mitra Wacana Media,2012,Non-Fiksi,658.3 YAN m,1
+20230008,9797457451,Mengenal Tanaman Hias dan Perawatannya,Krisnadi,Pustaka Indonesia,2010,Non-Fiksi,653.9 KRI m,1
+20230009,9798015606,Tafsir Sosial atas Kenyataan,Berger Peter L.,LP3ES,1990,Non-Fiksi,301 PET t,1
+20230010,9786022913016,Marketing For Competitiveness,Kotler Philip,PT. Bentang Pustaka,2017,Non-Fiksi,658.8 PHI m,1
+20230011,9786027948754,Cyber Law,Sinta Dewi Rosadi,PT. Refika Aditama,2015,Non-Fiksi,343.099 SIN c,1
+20230012,9798491246,Manajemen Perencanaan dan Penganggaran,Karyoso,PTIK Press & Restu Agung,2005,Non-Fiksi,650 KAR m,1
+20230013,9786020874562,Anatomi Fisiologi & Biokimia Keperawatan,Anakardian Kris Buana Devi,PUSTAKABARUPRESS,2017,Non-Fiksi,612 ANA a,1
+20230014,9876023758296,Protein : Serial Biokimia Mudah dan Menggugah,Maggy Thenawidjaja,PT. Grasindo,2017,Non-Fiksi,547.96 MAG p,1
+20230015,9795140302,Ilmu Komunikasi Teori dan Praktek,Onong Uchjana effendy,PT. Remaja Rosdakarya,2017,Non-Fiksi,9438 ONO i,1
+20230016,9789797597979,Pengantar Derivatif Dalam Moneter Internasional,Suherdi Judokusumo,PT. Grasindo,2007,Non-Fiksi,332 SUH p,1
+20230017,979420241,Mortofologi Tumbuhan,Gembong Tjitrosoepomo,Gaja Mada University Press,2019,Non-Fiksi,5713 GEM m,1
+20230018,9792221328,The ABC's of Writing Winning Business Plans,Sutton Garret,PT. Gramedia Pustaka Utama,2007,Non-Fiksi,650 SUT t,1
+20230019,9786027056916,Pengantar Manajemen (3 In 1),Andri Feriyanto,Media Tera,2015,Non-Fiksi,658 AND p,1
+20230020,9789792747515,Secrets of Millionaire Investors,Khoo Adam,PT. Elex Media Komputindo,2009,Non-Fiksi,332.6 ADM s,1
+20230021,9789792767988,Key Performance Indicators,Parmenter David,PT. Elex Media Komputindo,2010,Non-Fiksi,658 DAV k,1
+20230022,9786029553277,Sehat Itu Mahallll...!!!,Imam Ahmad Ibnu Nizar,Garailmu,2009,Non-Fiksi,IMA s,1
+20230023,9786020323503,Stuck In Love,Stephanie Zen,PT. Gramedia Pustaka Utama,2015,Fiksi,800 STE s,1
+20230024,9789792723700,Professional Investinf: 10 Aturan Tersukses Investasi Aman,Rayendra L. Toruan,PT. Gramedia Pustaka Utama,2008,Non-Fiksi,332.6 SAW p,1
+20230025,9789790665781,My Twin Sister,Lintang Assyifa,DAR! Mizan,2012,Fiksi,800 LIN m,1
+20230026,9786021743843,Dari Singkawang ke Sampit,Arief Setiawan,PT. Jurnal Sajak Indonesia,2013,Non-Fiksi,ARI d,1
+20230027,9793651253,Di Sini Ada Cinta!,Helvy Tiana Rosa,PT. Lingkar Pena Kreativa,2004,Fiksi,800 HEL m,1
+20230028,9786232415249,Operasi Rahasia CIA Di Indonesia,Hendri F. Isnaeni,Buku Kompas,2021,Non-Fiksi,327.16 HEN o,1
+20230029,9789794142226,Surat Dakwaan Dalam Hukum Acara Pidana,Andi Hamzah,PT. Alumni,2016,Non-Fiksi,345 AND s,1
+20230030,9786023180608,Ekonomi Pembangunan Daerah,Muammil Sun'an,Mitra Wacana Media,2015,Non-Fiksi,330 MUA e,1
+20230031,9786024446055,Pemimpin dan Kepemimpinan dalam Organisasi Publik dan Bisnis,Suwatno,Bumi Aksara,2019,Non-Fiksi,658 SUW p,1
+20230032,9789795384861,Pengembangan Sumber Daya Manusia Nelayan Untuk Meningkatkan Kesejahteraan Masyarakat,Anzori Tawakal,CV. Mandar Maju,2019,Non-Fiksi,331.11 ANZ p,1
+20230033,9789791757416,Panduan Praktis Mengisi SPT Tahunan Bagi Karyawan/ti,Dwi Wahyu Siswandi,Sunray Books,2008,Non-Fiksi,172.1 DWI p,1
+20230034,9794140120,Hukum Pembuktian Tindak Pidana Korupsi,Adami Chazawi,Bayumedia Publishing,2013,Non-Fiksi,364.132 ADA h,1
+20230035,9786029211467,Kuraih Shalat Khusyuk Bersama Nabi,Salafuddin Abu Sayid,Perpustakaan Nasional: Katalog Dalam Terbitan,2012,Non-Fiksi,SAL k,1
+20230036,9780390416,Pasti Ada Jalan Keluar: 1001 Doa Solutif,Muhammad Siddiq Al-Mansyawi,AQWAM,2009,Non-Fiksi,297.57 MUH p,1
+20230037,9786026210234,Tuntunan Islam Menuju Kemenangan Di Usia 40 Tahun,Nur K,Semesta Hikmah,2017,Non-Fiksi,297 NUR t,1
+20230039,9789795188247,Profesi Keguruan,Soetjipto,PT. Rineka Cipta,2007,Non-Fiksi,371.1 SOE p,1
+20230040,9789792248616,Negeri 5 menara,A. Fuadi,PT. Gramedia Pustaka Utama,2010,Fiksi,800 FUA n,1
+20230041,9799790784390,K3 Radiasi Nuklir,Aris Sanyoto,Dian Rakyat,2012,Non-Fiksi,621.48 ARI k,1
+20230042,9789792970685,"Langkah Cerdas! Mengenal, Mencegah, Membasmi Segala Virus Komputer",Madcoms,CV Andi Offset,2018,Non-Fiksi,005.84 MAD l,1
+20230043,9786029361360,Energi Panas Bumi Pemanfaatan dan Dampaknya bagi Lingkungan Hidup,Eddy Junaedi,PT Regia Jacatra,2013,Non-Fiksi,621.44 EDD e,2
+20230044,9786020806433,Business Revolution,John Afifi,Laksana,2015,Non-Fiksi,JOH b,1
+20230045,9799597838,Revolusi dan Kontra Revolusi,Karl Marx,Penerbit Jendela,2000,Non-Fiksi,193 MAR r,1
+20230046,9786028823852,Ikhtiar dan Penyelamatan Lingkungan,Deny Riana,CV Binamuda Ciptakreasi,2013,Non-Fiksi,304.2 DEN i,1
+20230047,9786230128905,Organizing For Results,Achmad S. Ruky,Penerbit ANDI,2022,Non-Fiksi,ACH o,1
+20230048,9786027390669,Pengantar Hukum Bisnis Dalam Perspektif Teori dan Praktiknya di Indonesia,Wahyu Utami,Jala Permata Aksara,2017,Non-Fiksi,346.06 WAH p,1
+20230049,9789795181668,Belajar dan Faktor-Faktor Yang Mempengaruhinya,Slameto,PT Rineka Cipta,2013,Non-Fiksi,371.3 SLA b,2
+20230050,9793304286,Perilaku dan Budaya Organisasi,Anwar Prabu Mangkunegara,PT Refika Aditama,2005,Non-Fiksi,ANW p,1
+20230051,9789792953480,"Dasar-dasar Manajemen - Teori, Definisi dan Konsep",Karyoto,CV Andi Offset,2016,Non-Fiksi,658 KAR d,1
+20230052,9796881853,Budgeting,Jae. K Shiim,Erlangga,2001,Non-Fiksi,658.154 JAE b,1
+20230053,9786026083081,Peraturan Presiden RI No. 16 Tahun 2018 Tentang Pengadaan Barang Jasa Pemerintah,Permata Press,Permata Press,2018,Non-Fiksi,346 PER p,2
+20230054,9789792737790,Brain Management Series,Sutanto Windura,PT Elex Media Komputindo,2008,Non-Fiksi,SUT b,1
+20230055,73400040,Teori dan Hukum Pembuktian,Eddy O.S Hiariej,Erlangga,2012,Non-Fiksi,347.06 EDD t,1
+20230056,9789797567576,Hukum Proyek Konstruksi Bangunan,Edi As'Adi,Graha Ilmu,2011,Non-Fiksi,343.078624 EDI h,1
+20230057,9786029413762,Economic Analysis of Law,Fajar Sugianto,KENCANA,2013,Non-Fiksi,41 FAJ e,1
+20230058,9786021286463,Ekonomi Publik,Bambang Suprayitno,UPP STIM YKPN,2017,Non-Fiksi,352.4 BAM e,1
+20230059,9786027388321,Perilaku Organisasi,Umar Nimran,LAROS,2016,Non-Fiksi,658.1 UMA p,1
+20230060,9794205486,Antropologi Forensik,Etty Indriati,Gadjah Mada University Press,2010,Non-Fiksi,614.1 ETT a,1
+20230061,9789792250824,Sains dan Teknologi 2,RISTEK,PT. Gramedia Pustaka Utama,2009,Non-Fiksi,507 RIS z,1
+20230062,9786234140675,Buku Ajar Sistem Hukum Indonesia,Ahmad Riyadh,Indomedia Pustaka,2022,Non-Fiksi,342.598 AHM s,1
+20230063,97899795188483,Membenahi Pendidikan Nasional,Tilaar,Rineka Cipta,2009,Non-Fiksi,379 TIL m,1
+20230064,9786239080945,Hukum dan Peradilan Konstitusi Indonesia,Harrys Pratama Teguh,Pustaka Referensi,2023,Non-Fiksi,342.598 HAR h,1
+20230065,9786237060666,Etika Profesi & Hukum Kesehatan,Enny Agustina,PT. Refika Aditama,2020,Non-Fiksi,344.04 ENN e,1
+20230066,9786021186343,Ilmu Sosial & Budaya Dasar,Rusmin Tumanggor,KENCANA,2010,Non-Fiksi,300.72 RUS i,1
+20230067,9786021186145,Hukum Merek,Rahmi Jened,Kencana,2017,Non-Fiksi,346.048 RAH h,1
+20230068,9794204323,Ilmu Meracik Obat,Moh. Anief,Gadjah Mada University Press,2010,Non-Fiksi,615.1 ANH i,1
+20230069,9794214604,Sinopsis Penelitian Ilmu Hukum,Morris L. Cohen,PT. RajaGrafindo Persada,1995,Non-Fiksi,342.072 MOR s,1
+20230070,9791276005,Seruling Bambu,Korrie Layun Rampan,PT Mediantara Semesta,,Non-Fiksi,899.221 KOR p,1
+20230071,9786023183968,Kewirausahaan di Era Revolusi Industri 4.0,Tri Siwi Agustina,Mitra Wicana Media,2019,Non-Fiksi,338.04 TRI k,1
+20230072,9786029583328,Pendekatan Ekonomi Terhadap Hukum,Johnny Ibrahim,CV Putra Media Nusantara,2009,Non-Fiksi,347.07 JOHN p,1
+20230073,9786232314245,Pengantar Teknologi Informasi,Juhriyansyah Dalle,Rajawali Pers,2020,Non-Fiksi,003.54 JUH p,1
+20230074,9786024255794,Pengembangan Profesi Keguruan Dalam Perspektif Islam,Abuddin Nata,PT RajaGrafindo Persada,2019,Filsafat Agama,2x7.320 ABU p,1
+20230075,978623231440,Perilaku Organisasi di Era Revolusi Industri 4.0,Sentot Imam Wahjono,PT. Rajagrafindo Persada,2020,Non-Fiksi,302.35 SEN p,2
+20230077,9789791486729,Etika dan Filsafat Komunikasi,Muhamad Mufid,Prenadamedia Group,2018,Non-Fiksi,302.2 MUH e,1
+20230078,9786230011603,UMKM 4.0,Wulan Ayodya,PT Elex Media Komputindo,2021,Non-Fiksi,338.02 WUL u,1
+20230079,9786025192784,Manajemen Strategi Organisasi Publik dan Privat,Fajar Supanto,Empatdua Media,2019,Non-Fiksi,658.401 FAJ m,1
+20230080,9786029451030,Sistem Informasi Manajemen: Buku Referensi,Lukman Ahmad,Lembaga Komunitas Informasi Teknologi Aceh,2018,Non-Fiksi,LUK s,1
+20230081,9786024463007,Komunikasi Organisasi,Suranto,PT Remaja Rosdakarya,2018,Non-Fiksi,380.06 SUR a,1
+20230082,9792243143,Starring Tracy Beaker,Jacqueline Wilson,PT Gramedia Pustaka Utama,2009,Non-Fiksi,800 JAC s,1
+20230083,9798061527,Etika Profesi Hukum,Suhrawardi K. Lubis,Sinar Grafika,2019,Non-Fiksi,340 SUH e,1
+20230084,9786020875354,Memahami Islam Lewat Perguruan Tinggi,Nuril Huda,AMZAH,2018,Non-Fiksi,297.2 NUR m,1
+20230085,9786025638480,Buku Pintar Membaca Karakter Lewat Tulisan Tangan,Harfi Muthia Rahmi,Psikologi Porner,2018,Non-Fiksi,HAR b,1
+20230086,9794043125,Lembaga Peradilan Tata Usaha Negara,Benjamin Mangkoedilaga,Angkasa,1988,Non-Fiksi,BEN l,1
+20230087,9789791541718,Surat Untuk Raja,Tonke Dragt,Pena Wormer,2007,Fiksi,800 TON s,1
+20230088,9794070297,Calon Arang Si Janda dari Girah,Poerbatjaraka,PT Balai Pustaka,2011,Fiksi,398.2 SOE c,1
+20230089,9786020476322,Investing In Digital Startups,William Yang,PT Elex Media Komputindo,2018,Non-Fiksi,332.622 WIL i,1
+20230090,9789791102988,Kontroversi Masjid di Ground Zero,Tim Redaksi Republika Penerbit,Republika Penerbit,2010,Non-Fiksi,297.63 KON R,1
+20230092,9789792517707,Kesehatan Alat reproduksi,Hetti Restianti,Trans Mandiri Abadi,2010,Non-Fiksi,362.2 HET k,1
+20230093,9789793793665,Hukum dan Teori dalam Realita Masyarakat,Syafrinaldi,UIR Press,2015,Non-Fiksi,340 SYA h,1
+20230094,9795187058,Budaya Organisasi,Taliziduhu Ndraha,PT Asdi Mahasatya,2003,Non-Fiksi,306.65 TAL b,1
+20230095,9786029328325,Manajemen Kepemimpinan Teori & Aplikasi,Irham Fahmi,Alfabeta,2014,Non-Fiksi,658.4 IRH m,1
+20230096,9789797691301,Manajemen Kerja,Wibowo,PT Grafindo Persada,2018,Non-Fiksi,658.3 WIB m,1
+20230097,9789797697563,Tindak Pidana Pemalsuan,Adami Chazawi,PT Grafindo Persada,2014,Non-Fiksi,345.026 ADA T,1
+20230098,9789790615502,Sistem Informasi Manajemen,Laudon Kenneth C,Salemba Empat,2015,Non-Fiksi,658 LAU s,1
+20230099,9789792971910,Pengantar Manajemen,Fauzi,ANDI,2018,Non-Fiksi,658 FAU p,1
+20230100,9786024257446,Etika Komunikasi di Era Siber,Fajar Junaedi,Rajawali Press,2019,Non-Fiksi,175 FAJ e,1
+20230101,9786026344083,Hukum dan Kebijakan Publik,Luthfi J. Kurniawan,Setara Press,2016,Non-Fiksi,35 LUT h,1
+20230102,9797301346,Ilmu Kalam,Abdul Rozak,Pustaka Media,2012,Non-Fiksi,297.3 ABD i,1
+20230103,9786023183951,Perilaku Organisasi Modern Dilengkapi Perspektif Islam,Deni Nuryadin,Mitra Wacana Media,2019,Non-Fiksi,150 DEN p,1
+20230104,9786027599143,Efisiensi Energi,Winzaldi Nirmansyah,Ciptamedia Binanusa,2013,Non-Fiksi,531.6 WIN e,1
+20230105,9786028219426,Kiat Sukses Memelihara Anggrek,Lisa,Nobel Edumedia,2013,Non-Fiksi,635.9 LIS k,1
+20230106,9786024444013,Manajemen Konflik dan Stres,Ekawarna,PT. Bumi Aksara,2018,Non-Fiksi,658.405 EKA m,1
+20230107,9786020385044,Bagaimana Demokrasi Mati,Levitsky Steven,PT. Gramedia Pustaka Utama,2019,Non-Fiksi,321.8 STE b,1
+20230108,97989796926459,Psikologi Korupsi,Zainal Abidin,PT. Remaja Rosdakarya,2015,Non-Fiksi,150 ZAI p,1
+20230109,9789794910191,Pilihan Penyelesaian Sengketa di Luar Pengadilan,Rachmadi Usman,PT. Citra Aditya Bakti,2013,Non-Fiksi,340 RAC p,1
+20230110,9799078911,Cara Nabi SAW Menegur & Meluruskan Kesalahan,Salih Al-Munjid,Robbani Press,2001,Filsafat Agama,SAL c,1
+20230111,9789792245134,Cat,Kate Saunders,PT.Gramedia,2003,Non-Fiksi,813 KAT C,1
+20230112,9789792738148,Secresets of Self - Made Millionaires,Adam Khoo,PT Elex Media Komputindo,2008,Non-Fiksi,658.81 ADA S,1
+20230113,9789796559121,The Cashflow Quadrant,Sharon,PT.Gramedia Pustaka Utama,2001,Non-Fiksi,332.024 ROB T,1
+20230114,9789790259386,How To Be A Smarter Taxpayer,Gatot,PT.Grasindo,2009,Non-Fiksi,336.2 GAT H,1
+20230115,9793323655,Hukum Pidana Materiil dan Formulir Korupsi di Indonesia,Adami Chazawa,Byumedia Publishing,2014,Non-Fiksi,345.023 ADA h,1
+20230116,9791305266,Sistem Hukum,Lawrence M. Friedman,Nusa Media,2015,Non-Fiksi,340.5 LAW 7 s,1
+20230117,9786020521725,Manajemen Kinerja,Hery,PT.Grasindo,2019,Non-Fiksi,658.3125 HER M,1
+20230118,9794423262,Analisi Investasi,Toto Prihadi,PPM,2010,Non-Fiksi,332.6 TOT A,1
+20230119,9786024121457,Konstitusi Ekonomi,Jimly Asshiddiqie,PT. Kompas Media Nusantara,2016,Non-Fiksi,338.959.8 JIM i,1
+20230120,9789798433017,Manajemen Pemasaran Dan Pemasaran Jasa,Buchari Alma,CV Alfabeta,2016,Non-Fiksi,658.8 BUC m,2
+20230121,9794212881,KUHP DAN KUHAP,Sunarto Surodibroto,PT RajaGrafindo Persada,2014,Non-Fiksi,340.5 SOE k,1
+20230122,9786027500143,Efisiensi Energi,Winzaldi Nirmansyah,CV Ciptamedia Binanusa,2013,Non-Fiksi,531.6 WIN E,1
+20230123,9786028823234,Aku Anak Berbudi,O. Juhana,Binamuda Ciptakreasi,2011,Non-Fiksi,370 JUH a,1
+20230124,9786028710138,Menceritakan Pengalaman,Ade Husnul Mawadah,Sketsa Aksara Lalitya,2010,Non-Fiksi,899221 ADE m,1
+20230125,9786028844574,Generasi Hijau,Dorina Sembiring,Nobel Edumedia,2013,Non-Fiksi,628 DOR g,1
+20230126,9789791915427,No Excuse! Saatnya Berhenti Mencari-Cari Alasan,Isa Alamsyah,AsmaNadia Publishing House,2015,Non-Fiksi,330 ISA n,1
+20230127,9786020477251,Setiap Pebisnis Harus Punya Buku Ini!,Dini Hertita,PT Elex Media Komputindo,2019,Non-Fiksi,650 DIN s,1
+20230128,9789792474817,Mengatur Tentara,Arry Bainus,M63 Foundation,2012,Non-Fiksi,355 ARR m,1
+20230129,9786239388188,BISNIS UMKM DITENGAH PANDEMI: Kajian Komunikasi Pemasaran,Agni Hikmah Permadi,Unitomo Press,2020,Non-Fiksi,338.642 ZUL b,1
+20230130,979420241X,Morfologi Tumbuhan,Gembong Tjitrosoepomo,Gadjah Mada University Press,2019,Non-Fiksi,581.4 GEM m,1
+20230131,9786029048063,Pengantar Hukum Indonesia,Ali Zainuddin,Yayasan Masyarakat Indonesia Baru,2014,Non-Fiksi,342.598 ZAI p,1
+20230132,9786022418637,Politik Hukum: Hak Asasi Manusia,Suparman Marzuki,Penerbit Erlangga,2014,Non-Fiksi,342085 SUP p,1
+20230133,9789797694197,Manajemen Pemasaran,Thamrin Abdullah,PT. Rajagrafindo Persada,2017,Non-Fiksi,658.81 THA m,1
+20230135,9786024251215,Pengantar Ekonomi Syariah,Abdul Ghofur,PT. Rajagrafindo Persada,2017,Non-Fiksi,297.2 ABD p,1
+20230136,9797942678,Buku Pintar Investasi,Taufik Hidayat,Media Kita,2010,Non-Fiksi,332.6 TAU b,1
+20230137,9786232187276,Manajemen Merek dan Strategi E-Commerce,David Sukardi Kodrat,KENCANA,2020,Non-Fiksi,658.827 DAV m,1
+20230138,9794216879,Motivasi Pemotivasian Dalam Manajemen,J. Winardi,PT RajaGrafindo Persada,2011,Non-Fiksi,658 WIN m,1
+20230140,9786020874937,Ilmu Komunikasi Sebuah Pengantar Praktis,Ngalimun,Pustaka Baru Press,2017,Non-Fiksi,302.1 NGA i,1
+20230141,9795330357,Theory Of Everything,Sandi Setiawan,ANDI OFFSET,1991,Non-Fiksi,215 SAN t,1
+20230142,978979290833,Etika Komputer dan Tanggung Jawab Profesionalndi Bidang Teknologi Informasi,Teguh Wahyono,ANDI,2018,Non-Fiksi,004 TEG e,1
+20230143,9786024221423,Perilaku Organisasi,M. Taufiq Amir,KENCANA,2017,Non-Fiksi,302.35 TAU p,1
+20230144,9786024250928,Manajemen Komunikasi Pemasaran Terpadu,Sunarto Prayitno,PT RajaGrafindo Persada,2017,Non-Fiksi,658.8 SUN m,1
+20230145,9796868822,The Power Of Brands,Freddy Rangkuti,PT Gramedia Pustaka Utama,2004,Non-Fiksi,346.048 FRE t,1
+20230146,9793304219,Hak Asasi Manusia,H. Muladi,PT. Refika Aditama,2009,Non-Fiksi,341.48 MUL h,1
+20230147,9789790765078,Manajemen Komunikasi,Asep Saeful Muhtadi,CV. Pustaka setia,2015,Non-Fiksi,302.2 YUS M,1
+20230148,9786021201961,The Decision Book,Mikael Krogerus,Renebook,2010,Non-Fiksi,650.1 MIK T,1
+20230149,9786230025327,Pajak E-Commerce,Singgih Riphat,PT Elex Media Komputindo,2021,Non-Fiksi,336.2 SIN P,1
+20230150,9786024256531,Profesi Keguruan,Syafrudin Nurdin,PT.Raja Grafindo Persada,2019,Non-Fiksi,371.12 SYA P,1
+20230151,9797458369,Merdu Dan Indahnya Suara Ayam Asli Cianjur,Urip Santoso,Sinergi Pustaka Indonesia,2007,Non-Fiksi,636.5 URI M,1
+20230152,789792998214,Sistem Informasi Bisnis,Darmawan Napitupulu,ANDI,2019,Non-Fiksi,6584038,1
+20230153,9789790710757,Aspek Hukum Komersialisasi ASET INTELEKTUAL,Suyud Margono,CV. Nuansa Aulia,2010,Non-Fiksi,346.048 SUY a,1
+20230154,9786023763511,Manajemen Komuniskai dan Organisasi,Riinawati,PT.Pustaka Baru,2019,Non-Fiksi,658.1 RIL P,1
+20230155,9786237060604,Teori Organisasi,Purwadhi,PT Refika Aditama,2020,Non-Fiksi,060 PUR t,2
+20230156,9786023745357,Teori Hukum,Budiono Kusumohamidjojo,Yrama Widya,2016,Non-Fiksi,340.1 BUD T,1
+20230157,9791141266,Narcy's Problem at School,Paula Danziger,Matahati,2008,Fiksi,813 PAU m,2
+20230158,9794210532,Pemimpin Kepemimpinan,Kartini Kartono,PT RajaGrafindo Persada,2010,Non-Fiksi,303.34 Kar p,1
+20230159,9789792236026,Twilight,Stephenie Meyer,PT.Gramedia Pustaka Utama,2008,Non-Fiksi,808.83 STE T,1
+20230160,9786026322609,Revolusi Cyberlaw Indonesia,Danrivianto Budhijanto,PT Refika Aditama,2017,Non-Fiksi,340 DAN R,1
+20230161,9789797697396,Kepemimpinan dan Perilaku Organisasi,Veithzal Rivai,PT. Raja Grafindo Persada,2017,Non-Fiksi,303.34 VEI k,1
+20230162,9786025568282,Perancangan Sistem Informasi dan Aplikasinya,Andri Kristanto,Gava Media,2018,Non-Fiksi,005.36 AND p,1
+20230163,9793702028,Khasiat dan Manfaat Madu Herbal,Adji Suranto,PT. Agromedia Pustaka,2004,Non-Fiksi,638.16 ADJ k,1
+20230164,9789790733503,Bumi Tempatku Berpijak,Pratiwi Subrata,Multi Kreasi Satu Delapan,2011,Fiksi,551.1 PRA b,1
+20230165,9786029324051,Dasar-dasar Manajemen Pemasaran,Danang Sunyoto,CAPS,2014,Non-Fiksi,658.81 DAN d,1
+20230166,9786028969826,Perilaku Konsumen Dalam Perspektif Pemasaran,Sudaryono,Lentera Ilmu Cendekia,2014,Non-Fiksi,658.834 SUD p,1
+20230167,979107379,Evaluasi Kinerja SDM,Anwar Prabu Mangkunegara,PT. Refika Adilama,2019,Non-Fiksi,658.306 ANW e,1
+20230168,9798433350,Kewirausahaan,Buchari Alma,CV. Alfabeta,2016,Non-Fiksi,338.04 BUC k,1
+20230169,9797458822,Bombix Mori Ulat Penghasil Sutra,Nanang Ahdiat,PT Sinergi Pustaka Indonesia,2011,Non-Fiksi,638 NAN b,1
+20230170,978602412702,20 Penyakit Syaraf: Waspadai!,Wahyuni Lukita Atmodjo,PT. Kompas Media Nusantara,2016,Non-Fiksi,618.8 WAH p,1
+20230172,9791305145,Hermeneutika Hukum,Leyh Gregory,Nusa Media,2014,Non-Fiksi,340.5 GRE h,1
+20230173,9786023500666,Kiat Mengikuti Pentas Seni Panduan Juri & Penyanyi,Adjie Esa Poetra,NUANSA,2016,Non-Fiksi,782 ADJ k,1
+20230174,9786025992902,Art of Leadership,Salsabiela,C-Klik Media,2020,Non-Fiksi,303.34 SAL a,1
+20230175,9786026322593,Cyberlaw: Perlindungan Merek dalam Cyberspace,Muhammad Amirulloh,PT. Refika Aditama,2017,Non-Fiksi,340.004 MUH c,1
+20230176,9899790767423,Sistem Manajemen Perbankan,Dadang Husen Sobana,CV Pustaka Setia,2019,Non-Fiksi,332.1 DAD s,1
+20230177,9786024256586,Penggeseran Fungsi Legilasi,Saldi Isra,PT. Rajagrafindo Persada,2018,Non-Fiksi,002 SAL p,1
+20230178,9786025587443,Religiositas dan Pembangunan Umat Islam,Tim Dosen MPK PAI UNTIRTA,UNTIRTA Press,2019,Non-Fiksi,297 FAD r,1
+20230180,9786021967061,Creative Muslim,Fachmy Casofa,Selaksa Publishing,2014,Non-Fiksi,FAC c,1
+20230181,9789792998177,Etika Bisnis,Nikodemus Hans Setiadi Wijaya,Andi,2019,Non-Fiksi,174.4 NIK e,1
+20230182,9786020412313,Bulan Sabit dan Swastika,Nino Oktorino,PT Elex Media Komputindo,2017,Non-Fiksi,NIN o,1
+20230183,9789797880397,Mengenal Angin dan Badai,Juwita Ratnasari,Logika Galileo,2007,Non-Fiksi,JUW m,2
+20230185,9786022039259,Perilaku Organisasi: Menuju Orientasi Pemberdayaan,M. Chazienul Ulum,UB Press,2016,Non-Fiksi,858.4 CHA p,1
+20230187,9789790415072,Idioms For You,Anis Apriliawati,Ganeca Exact,2009,Non-Fiksi,ANI d,1
+20230188,9793750243,Sahabat Laut,Sitta Karina Satyakarma,Terrant Books,2007,Fiksi,800 SIT s,1
+20230189,9797454460,Memelihara Ikan Maskoki,Alfian Sitanggang,Sinergi Pustaka Indonesia,2011,Non-Fiksi,639.34 ALF m,1
+20230190,9789797699307,Hukum Pidana Korupsi di Indonesia,Adami Chazawi,Rajawali Pers,2017,Non-Fiksi,345.03 ADA h,1
+20230191,9789796867073,Double Your Brain Power,Jean Marie Stine,PT Gramedia Pustaka Umum,2008,Non-Fiksi,001.1 JEA d,1
+20230192,9791043620,Pedoman Pelaksanaan Pengadaan Barang/Jasa Pemerintah,Anonim / Tanpa Pengarang,Visimedia,2009,Non-Fiksi,332.114 VIS P,1
+20230193,9789794506899,Perekonomian Indonesia,Tulus T. H Tambunan,Ghalia Indonesia,2016,Non-Fiksi,300 TUL P,1
+20230194,9786024462727,Strategi Komunikasi,Edi Suryadi,PT Remaja Rosdakarya,2018,Non-Fiksi,302.2 EDI s,1
+20230196,9786028958752,Etika Profesi Berbagai Bidang,Sukamto,PT. Pustaka Mandiri,2013,Non-Fiksi,174 SUK e,1
+20230198,9786232180635,Pengantar Manajemen,Ernie Tisnawati Sule,Prenadamedia Group,2019,Non-Fiksi,658 ERN p,1
+20230199,9789790467712,Polusi Perairan,Fatichus Surur,Sinergi Pustaka Indonesia,2010,Non-Fiksi,363.73 FAT p,1
+20230200,9786021802885,Kepemimpinan Transformasional dalam Birokrasi Pemerintah,Eko Maulana Ali,PT. Multicerdas Publishing,2012,Non-Fiksi,303.34 EKO k,1
+20230201,9797816850,Pasar Modal & Manajemen Portofolio,Mohamad Samsul,Erlangga,2006,Non-Fiksi,332.041 MOH p,1
+20230202,9796867230,Rich Dad's Guide To Investing,"Kiyosaki, Robert T.",PT Gramedia Jakarta,2002,Non-Fiksi,332.6 ROB r,1
+20230203,9794991651,Metodologi Penelitian Ekonomi,Cornelis Rintuh,Liberty Yogyakarta,1994,Non-Fiksi,001.42 COR m,1
+20230204,97906506761,Dahsyatnya Sidik Jari,Ifa H. Misbach,Visi Media,2010,Non-Fiksi,153.9 IFA d,1
+20230205,9789791260732,Problem Produk Domestik Bruto,Lorenzo Fioramonti,CV Marjin Kiri,2017,Non-Fiksi,330 LOR p,1
+20230206,9786027568365,Etika Profesi dan Kepemimpinan,Hanifati Intan,CV Citrabooks Indonesia,2016,Non-Fiksi,302.35 HAN e,1
+20230207,9786020339214,Business Online Revolution,Iwan Kenrianto,PT Gramedia Pustaka Umum,2017,Non-Fiksi,658.872 IWA b,1
+20230208,9795261738,Perencanaan Pangan dan Gizi,Suhardjo,PT Bumi Aksara,2018,Non-Fiksi,641.1 SUH p,1
+20230209,9786028708661,Traditional Stories of Indonesia,Tanti Setiawati,Adhi Aksara Abadi Indonesia,2011,Non-Fiksi,398.2 TAN t,1
+20230210,9786028264143,Menyelidiki Udara,M. Fahmi Zaki,PT Musi Perkasa Utama,2016,Non-Fiksi,551.525 FAH m,1
+20230211,9789792966824,Teori Organisasi,Gudono,ANDI,2017,Non-Fiksi,658.1 GUD t,1
+20230212,9789791153270,Organisasi Arsitektur Komputer,Maman Abdurohman,INFORMATIKA Bandung,2008,Non-Fiksi,MAM o,1
+20230213,9794212903,Kebijakan Publik,Charles O. Jones,PT Raja Grafindo Persada,1994,Non-Fiksi,658 CHA k,1
+20230214,9786020632643,"Pedoman Lengkap Pajak Internasional Konsep, Strategi, Dan Penerapan",Chairil Anwar Pohan,PT Gramedia Pustaka Utama,2019,Non-Fiksi,336.2 CHA p,1
+20230215,9786029413939,Kejahatan Siber (Cyber Crime): Suatu Pengantar,Maskun,KENCANA,2013,Non-Fiksi,364.168 MAS k,1
+20230216,9786232057456,Manajemen Pemasaran,Nembah F. Hartimbul Ginting,CV Yrama Widya,2015,Non-Fiksi,658.8 NEM m,1
+20230217,9786021201183,Notes on Leadership,Jusman Syafii Djamal,Renebook,2014,Non-Fiksi,158.4 JUS n,1
+20230218,9789795188483,Membenahi Pendidikan Nasional,H.A.R Tilaar,PT Rineka Cipta,2009,Non-Fiksi,379 TIL m,1
+20230219,9786020946535,Ekonomi Moneter,Lestari Ambarini,In Media,2015,Non-Fiksi,332.46 LES e,1
+20230220,9794148768,Perbuatan Melawan Hukum,Munir Fuady,PT Citra Aditya Bakti,2013,Non-Fiksi,MUN p,1
+20230221,978602444374,Perilaku Organisasi,Achmad Sudiro,Bumi Aksara,2018,Non-Fiksi,658.1 ACH p,1
+20230222,9786024250539,Komunikasi Organisasi: Teori dan Studi Kasus,Poppy Ruliana,PT Raja Grafindo Persada,2016,Non-Fiksi,302.2 POP k,1
+20230223,9786237465812,177 Problem Solving Tentang Membidik Konsumen,Jony Ardianto,Noktah,2020,Non-Fiksi,658.8 JON p,1
+20230224,97897900104259,Ilmu Sosial & Budaya Dasar,Herimanto,Bumi Aksara,2017,Non-Fiksi,300 HER i,1
+20230225,9792230300,Autumn In Paris,Ilana Tan,PT. Gramedia Pustaka Utama,2009,Fiksi,813 ILA a,1
+20230227,9786026635433,Kepemimpinan dan Perilaku Organisasi,Syamsu Q. Badu,IDEAS,2017,Non-Fiksi,303.34 SYA k,1
+20230228,9786020427690,Cyberpreneur: 12 Strategi Menjadi Kaya di Dunia Cyber,Otniel Kowando,PT. Elex Media Komputindo,2017,Non-Fiksi,650 OTN c,1
+20230229,9789790610019,Perpajakan Indonesia,Waluyo,Salemba Empat,2008,Non-Fiksi,336.258 WAL p,1
+20230230,9786021583081,Untaian Nasihat Ibnu Taimiyah,Shalih Ahmad asy- Syami,Tiris Khazanah Pustaka Islam,2014,Non-Fiksi,297.56 SHA u,1
+20230231,9786020874326,Hukum Kesehatan Lingkungan,Masrudi Muchtar,Pustaka Baru Press,2016,Non-Fiksi,344.04 MAS H,1
+20230233,979686729X,Business School,Robert T. Kiyosaki,PT Gramedia Pustaka Utama,2002,Non-Fiksi,650 ROB b,1
+20230235,9794144665,Logika,M. Sommers,Penerbit Alumni,1992,Non-Fiksi,160 SOM l,1
+20230236,9786020320359,Gadis yang Suka Monster,R.L Stine,PT Gramedia Pustaka Utama,2018,Non-Fiksi,028.5 STI g,1
+20230237,9792239340,Harry and the Treasure of Eddie Carver,Alan Temperley,PT Gramedia Pustaka Utama,2008,Non-Fiksi,123 ALA h,1
+20230238,9786025452017,Putusan Ultra Petita Mahkamah Konstitusi,Ach. Rubaie,LaskBang PRESSindo Yogyakarta,2017,Non-Fiksi,353.4 ACH p,1
+20230239,9789790104259,Ilmu Sosial & Budaya Dasar,Herimanto,PT. Bumi Aksara,2017,Non-Fiksi,300.399 HER i,1
+20230240,9786028823272,Aku Anak Berbudi 2,O. Juhana,Bina Muda Cipta Kreasi,2011,Non-Fiksi,177 JUH a,1
+20230241,9786027056961,Komunikasi Bisnis,Andri Feriyanto,MEDIATERA,2015,Non-Fiksi,302.206 AND k,1
+20230242,9799770149,Tamaddun & Sejarah,Hasanuddin Yusuf Adan,Prismasophie Press,2003,Non-Fiksi,959.811 HAS t,1
+20230244,9786026237095,Anatomi Fisiologi,Kirnantoro,Pustaka Baru Press,2019,Non-Fiksi,611 KIR a,1
+20230245,9786230011467,Internet Marketing For Your Business,Hardan Gautama,PT Elex Media Komputindo,2019,Non-Fiksi,658 HAR i,1
+20230246,9786021915356,Mengahadang Negara Gagal,Adhyaksa Dault,Renebook,2012,Non-Fiksi,320 ADH m,1
+20230247,9789797696122,Psikologi Sosial: Integrasi Pengetahuan Wahyu dan Pengetahuan Empirik,Agus Abdul Rahman,PT. Rajagrafindi Persada,2017,Non-Fiksi,302 AGU p,1
+20230249,9789791964517,I Love Ayah Bunda,Ayah Edy,PT Mizan Publika,2009,Non-Fiksi,153.2 EDY i,1
+20230250,602175419,Sangkuriang,Anonim / Tanpa Pengarang,Pustaka Sandro Jaya,,Fiksi,398.2 SAN s,17
+20230267,6021754204,Putri Serindang Bulan,Anonim / Tanpa Pengarang,Pustaka Sandro Jaya,,Fiksi,398.2 SAN p,14
+20230283,6027674334,Kucing Licik & Anjing Pintar,Chandra Imam Dausyah,Pustaka Sandro Jaya,,Fiksi,810 CHA k,15
+20230301,6027674288,Raja Hutan & Si Kelinci,Chandra Imam Dausyah,Pustaka Sandro Jaya,2016,Fiksi,398 CHA r,14
+20230311,6026044116,Legenda Pulau Kapal,Agus Budi Hermawan,Pustaka Sandro Jaya,,Fiksi,398.2 AGU l,15
+20230326,602175512X,Tuntutan Qisas Pada Rasulullah SAW,Nasohah Rahmah,Pustaka Sandro Jaya,,Fiksi,297 NAS p,15
+20230341,6026044124,Ladana & Kerbau,Agus Budi Hermawan,Pustaka Sandro Jaya,,Fiksi,398.2093 AGU l,15
+20230351,6026373853,Nabi Yunus Dalam Ikan Paus,Aresta,Pustaka Sandro Jaya,2016,Fiksi,297 ARE n,13
+20230374,6026373853,Serangan Pasukan Gajah,Aresta,Pustaka Sandro Jaya,2016,Fiksi,297 ARE s,16
+20230390,6026373659,Buah Naga dan Pesta Kebun,Kinara Putri,Pustaka Sandro Jaya,,Fiksi,810 KIN b,15
+20230405,6026012605,Cindelaras,Anonim / Tanpa Pengarang,Pustaka Sandro Jaya,,Fiksi,398.2 SAN c,15
+20230420,6026373853,Dakwah Rasul Ke Desa Taif,Aresta,Pustaka Sandro Jaya,,Fiksi,297 ARE d,15
+20230435,6021754001,Roro Jonggrang,Anonim / Tanpa Pengarang,Pustaka Sandro Jaya,,Fiksi,398.2 SAN r,15
+20230450,9797526097,Aku Tidak Kentut Sembarangan,Beni Ramdani,PT Mizan Publika,2007,Fiksi,810 BEN a,1
+20230460,6026012648,Asal Mula Situ Bagendit,Anonim / Tanpa Pengarang,Pustaka Sandro Jaya,2016,Fiksi,398. 2 SAN a,18
+20230478,6021754025,Putri Kaca Mayang,Anonim / Tanpa Pengarang,Pustaka Sandro Jaya,2016,Fiksi,398. 2 SAN p,14
+20230492,6026373837,Kancil Menjadi Raja,Kinara Putri,Pustaka Sandro Jaya,2016,Fiksi,398.2 KIN k,12
+20230504,6021754018,Aria Penangsang,Anonim / Tanpa Pengarang,Pustaka Sandro Jaya,2016,Fiksi,398.2 SAN a,11
+20230515,602637390X,Asal Mula Nagari Minangkabau,Anonim / Tanpa Pengarang,Pustaka Sandro Jaya,2016,Fiksi,398.2 SAN a,17
+20230532,6027674261,Si Gagak & Air Kendi,Chandra Imam Dausyah,Pustaka Sandro Jaya,2016,Fiksi,813 CHA s,13
+20230545,6021755146,Abu Bakar & Seorang Budak,Nasohah Rahmah,Pustaka Sandro Jaya,2016,Fiksi,297 NAS a,16
+20230561,6021754212,SI Pahit Lidah,Anonim / Tanpa Pengarang,Pustaka Sandro Jaya,2016,Fiksi,398.2 SAN s,16
+20230577,6026373659,Pisang Emas yang Sombong,Kinara Putri,Pustaka Sandro Jaya,2016,Fiksi,810 KIN p,12
+20230589,6026373446,Lutung Kasarung,Anonim / Tanpa Pengarang,Pustaka Sandro Jaya,2016,Fiksi,398.2 SAN l,16
+20230605,6026012621,Bawang Merah Bawang Putih,Anonim / Tanpa Pengarang,Pustaka Sandro Jaya,2016,Fiksi,398.2 SAN b,15
+20230620,6026044175,Keajaiban Shalat,Anonim / Tanpa Pengarang,Pustaka Sandro Jaya,2016,Fiksi,297.3 SAN k,14
+20230634,6021755162,Sahabat Nabi Yang Rendah Hati,Nasohah Rahmah,Pustaka Sandro Jaya,,Fiksi,293 Nas s,12
+20230648,9790756129,Ekonomi Mikro Syariah,Vinna Sri Yuniari,CV Pustaka Setia,2016,Non-Fiksi,297.273 VIN e,1
+20230647,9789791328654,Mendidik Karakter dengan Karakter,Ida S. Widiyanti,PT. Arga Tilanta,2018,Non-Fiksi,800 IDA m,1
+20230649,979359425X,Misteri Alam Kubur,Ibnu Rajab Al-Hanbali,SAHARA Publisher,2006,Filsafat Agama,297 IBN m,1
+20230650,9786021137376,Jaritung Perkalian dan Pembagian,Diyono Harun,Laskar Aksara,2015,Non-Fiksi,510 DIY j,1
+20230651,9786028728041,Hak Cipta Undang-Undang Nomor 19 tahun 2002 & UU No.14 Tahun 2001 Hak Paten,Trias Welas,New Merah Putih,2010,Non-Fiksi,346 NEW h,1
+20230652,9789793999395,Hak Cipta Undang-Undang Nomor 19 tahun 2002 Tentang Hak Cipta,Tim Redaksi Tatanusa,PT Tatanusa,2008,Non-Fiksi,346 TAT h,1
+20230654,9789794910634,Etika Profesi Hukum,Abdulkadir Muhammad,PT. Citra Aditya Bakti,2018,Non-Fiksi,174 ABD e,1
+20230655,9786237115199,Manajemen SDM dan Karyawan,Nanang Tegar,Quadrant,2019,Non-Fiksi,658 NAN m,1
+20230656,9786025992858,Bisnis Ala Milenial,Salsabiela,C-Klik Media,2019,Non-Fiksi,SAL b,1
+20230657,9785027045477,Kesehatan Sekasual,Kathy French,Budi Medika,2014,Non-Fiksi,613.9 KAT K,1
+20230658,9786023749898,SOP Standar Operasional Prosedur,Toman Sony Tambunan,Yrama Widya,2019,Non-Fiksi,TOM s,1
+20230659,9789791211024,Langkah Tepat Menuju Olimpiade Sains,Eka Purjiyanta,Azka Press,2007,Non-Fiksi,EKA l,1
+20230660,6029328662,Pengantar Pasar Modal,Irham Fahmi,Alfabeta,2013,Non-Fiksi,332 IRH P,1
+20230661,9786021606827,Anak Cerdas Bahagia Dengan Pendidikan Positif,Muhammad Alwi,PT.Mizan Publika,2014,Non-Fiksi,320.114 ALW A,1
+20230662,9797458903,Tanaman Obat Disekitar Kita,Syamsul Wardani,Sinergi Pustaka Indonesia,2010,Non-Fiksi,582.12 SYA T,1
+20230665,9789790073494,"Delik-Delik Khusus Kejahatan terhadap Nyawa,Tubuh, & Kesehatan",Lamintang,Sinar Grafika,2018,Non-Fiksi,364.1 LAM D,1

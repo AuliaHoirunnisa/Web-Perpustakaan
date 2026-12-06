@@ -1,0 +1,36 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('loans', function (Blueprint $table) {
+            $table->id();
+            $table->string('id_peminjaman', 40)->unique();
+            $table->foreignId('visitor_id')->constrained('visitors')->cascadeOnDelete();
+            $table->foreignId('book_id')->constrained('books')->restrictOnDelete();
+            $table->foreignId('petugas_id')->nullable()->constrained('users')->nullOnDelete();
+            $table->date('tanggal_pinjam');
+            $table->date('tanggal_kembali_rencana');
+            $table->date('tanggal_dikembalikan')->nullable();
+            $table->string('status', 30)->default('dipinjam')->index();
+            $table->text('keterangan')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('loans');
+    }
+};
