@@ -20,24 +20,26 @@ class LibraryDemoDataSeeder extends Seeder
      */
     public function run(): void
     {
-        foreach (LibrarySampleData::ebooks() as $eb) {
-            Ebook::updateOrCreate(
-                ['kode_ebook' => $eb['kode_ebook']],
-                [
-                    'judul' => $eb['judul'],
-                    'penulis' => $eb['penulis'],
-                    'kategori' => $eb['kategori'],
-                    'tahun_terbit' => $eb['tahun_terbit'],
-                    'halaman' => $eb['halaman'],
-                    'format' => $eb['format'],
-                    'file_path' => null,
-                    'sampul_aksen' => $eb['sampul_aksen'],
-                    'ringkasan' => $eb['ringkasan'],
-                    'status_file' => $eb['status_file'],
-                    'status_publikasi' => $eb['status_publikasi'],
-                    'pratinjau_bab' => $eb['pratinjau_bab'],
-                ]
-            );
+        if (Ebook::count() === 0) {
+            foreach (LibrarySampleData::ebooks() as $eb) {
+                Ebook::updateOrCreate(
+                    ['kode_ebook' => $eb['kode_ebook']],
+                    [
+                        'judul' => $eb['judul'],
+                        'penulis' => $eb['penulis'],
+                        'kategori' => $eb['kategori'],
+                        'tahun_terbit' => $eb['tahun_terbit'],
+                        'halaman' => $eb['halaman'],
+                        'format' => $eb['format'],
+                        'file_path' => null,
+                        'sampul_aksen' => $eb['sampul_aksen'],
+                        'ringkasan' => $eb['ringkasan'],
+                        'status_file' => $eb['status_file'],
+                        'status_publikasi' => $eb['status_publikasi'],
+                        'pratinjau_bab' => $eb['pratinjau_bab'],
+                    ]
+                );
+            }
         }
 
         $visitorsByCode = [];

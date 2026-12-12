@@ -49,7 +49,7 @@ class DatabaseSchemaAndSeederTest extends TestCase
         $sampleBook = Book::where('kode_buku', '20250001')->firstOrFail();
         $this->assertSame('tersedia', $sampleBook->status);
 
-        $this->assertSame(5, Ebook::count());
+        $this->assertSame(309, Ebook::count());
         $this->assertSame(5, Visitor::count());
         $this->assertSame(3, Loan::count());
         $this->assertSame(2, Fine::count());
@@ -69,6 +69,7 @@ class DatabaseSchemaAndSeederTest extends TestCase
         // Pastikan seeder idempoten ketika dijalankan ulang
         $this->seed(DatabaseSeeder::class);
         $this->assertSame(438, Book::count());
+        $this->assertSame(309, Ebook::count());
         $this->assertSame(2, User::count());
         $this->assertSame(3, Loan::count());
     }

@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             LibraryProfileSeeder::class,
             BookSeeder::class,
+            EbookSeeder::class,
             LibraryDemoDataSeeder::class,
         ]);
     }

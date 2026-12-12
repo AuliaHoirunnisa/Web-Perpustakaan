@@ -9,6 +9,7 @@ use App\Services\LibraryAssistantService;
 use App\Support\LibrarySampleData;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -150,20 +151,60 @@ class PublicLibraryController extends Controller
 
     public function streamEbookPdf(Ebook $ebook)
     {
-        if (! $ebook->file_path || ! Storage::disk('public')->exists($ebook->file_path)) {
+        if (! $ebook->file_path) {
             abort(404, 'Berkas PDF E-book belum tersedia.');
         }
 
         $filename = Str::slug($ebook->judul) . '.pdf';
 
-        return Storage::disk('public')->response($ebook->file_path, $filename, [
-            'Content-Type' => 'application/pdf',
-        ]);
+        if (Storage::disk('public')->exists($ebook->file_path)) {
+            return Storage::disk('public')->response($ebook->file_path, $filename, [
+                'Content-Type' => 'application/pdf',
+            ]);
+        }
+
+        $remoteBaseUrl = rtrim((string) config('services.ebooks.remote_base_url'), '/');
+        if ($remoteBaseUrl !== '') {
+            $remoteUrl = $remoteBaseUrl . '/' . rawurlencode(basename($ebook->file_path));
+
+            try {
+                $remoteResponse = Http::withOptions(['stream' => true])
+                    ->connectTimeout(15)
+                    ->timeout(60)
+                    ->get($remoteUrl);
+
+                if ($remoteResponse->successful()) {
+                    $psrResponse = $remoteResponse->toPsrResponse();
+                    $body = $psrResponse->getBody();
+                    $headers = [
+                        'Content-Type' => 'application/pdf',
+                        'Content-Disposition' => 'inline; filename="' . $filename . '"',
+                        'Cache-Control' => 'public, max-age=604800',
+                    ];
+
+                    $contentLength = $psrResponse->getHeaderLine('Content-Length');
+                    if ($contentLength !== '') {
+                        $headers['Content-Length'] = $contentLength;
+                    }
+
+                    return response()->stream(function () use ($body) {
+                        while (! $body->eof()) {
+                            echo $body->read(16384);
+                            flush();
+                        }
+                    }, 200, $headers);
+                }
+            } catch (Throwable) {
+                // Jatuh ke 404 jika berkas jarak jauh belum tersedia
+            }
+        }
+
+        abort(404, 'Berkas PDF E-book belum tersedia.');
     }
 
     public function streamEbookCover(Ebook $ebook)
     {
-        if (! $ebook->cover_path || ! Storage::disk('public')->exists($ebook->cover_path)) {
+        if (! $ebook->cover_path || str_contains($ebook->cover_path, '..')) {
             abort(404, 'Gambar sampul E-book tidak tersedia.');
         }
 
@@ -174,10 +215,21 @@ class PublicLibraryController extends Controller
             default => 'image/jpeg',
         };
 
-        return Storage::disk('public')->response($ebook->cover_path, null, [
+        $headers = [
             'Content-Type' => $mime,
             'Cache-Control' => 'public, max-age=604800',
-        ]);
+        ];
+
+        if (Storage::disk('public')->exists($ebook->cover_path)) {
+            return Storage::disk('public')->response($ebook->cover_path, null, $headers);
+        }
+
+        $publicPath = public_path($ebook->cover_path);
+        if (is_file($publicPath)) {
+            return response()->file($publicPath, $headers);
+        }
+
+        abort(404, 'Gambar sampul E-book tidak tersedia.');
     }
 
     public function assistant(Request $request): View

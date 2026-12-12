@@ -6,7 +6,9 @@ use App\Models\Ebook;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -183,6 +185,42 @@ class EbookBulkImportAndSyncTest extends TestCase
             $streamResponse = $this->get(route('public.ebooks.pdf', $ebook));
             $streamResponse->assertOk();
         }
+    }
+
+    public function test_public_ebook_cover_and_pdf_fallback_to_public_assets_and_remote_release(): void
+    {
+        Storage::fake('public');
+        Config::set('services.ebooks.remote_base_url', 'https://releases.example.test/ebooks-v1');
+
+        Http::fake([
+            'https://releases.example.test/ebooks-v1/kumpulan-buku-cerita-anak-kemendikbud.pdf' => Http::response(
+                '%PDF-1.4 remote-test-bytes',
+                200,
+                ['Content-Type' => 'application/pdf']
+            ),
+        ]);
+
+        $ebook = Ebook::create([
+            'kode_ebook' => 'EB-REM-01',
+            'judul' => 'Kumpulan Buku Cerita Anak Kemendikbud',
+            'penulis' => 'Kemendikbud RI',
+            'kategori' => 'Cerita Anak',
+            'file_path' => 'ebooks/cerita-anak/kumpulan-buku-cerita-anak-kemendikbud.pdf',
+            'cover_path' => 'ebooks/covers/kumpulan-buku-cerita-anak-kemendikbud.jpg',
+            'status_file' => 'tersedia_pdf',
+            'status_publikasi' => 'Tersedia untuk dibaca',
+        ]);
+
+        // Cover belum ada di Storage::disk('public'), harus fallback ke public/ebooks/covers/...
+        $this->get(route('public.ebooks.cover', $ebook))
+            ->assertOk()
+            ->assertHeader('content-type', 'image/jpeg');
+
+        // PDF belum ada di Storage::disk('public'), harus stream dari remote_base_url
+        $pdfResp = $this->get(route('public.ebooks.pdf', $ebook))
+            ->assertOk()
+            ->assertHeader('content-type', 'application/pdf');
+        $this->assertSame('%PDF-1.4 remote-test-bytes', $pdfResp->streamedContent());
     }
 
     private function createAdminUser(): User

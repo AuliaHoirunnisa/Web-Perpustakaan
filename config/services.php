@@ -37,4 +37,8 @@ return [
         'timeout' => (int) env('GROQ_TIMEOUT', 15),
     ],
 
+    'ebooks' => [
+        'remote_base_url' => env('EBOOK_REMOTE_BASE_URL', 'https://github.com/AuliaHoirunnisa/Web-Perpustakaan/releases/download/ebooks-v1'),
+    ],
+
 ];
