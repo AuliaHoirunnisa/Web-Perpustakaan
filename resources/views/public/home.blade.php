@@ -9,29 +9,23 @@
             <x-library-illustration variant="hero-backdrop" class="w-full min-w-[900px] max-w-7xl h-full object-cover" />
         </div>
 
-        <div class="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-10 py-14 sm:py-20 text-center space-y-6">
-            <div class="flex flex-wrap items-center justify-center gap-2.5">
-                <span class="inline-flex items-center gap-2 rounded-full bg-tanah px-4 py-1.5 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-tinta shadow-sm">
-                    Ruang Baca Kampung Taman Barang
-                </span>
-                <span class="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-xs font-bold text-white/95 backdrop-blur-sm">
-                    <span class="h-2 w-2 rounded-full bg-tanah"></span>
-                    {{ $stats['books'] ?? count($books) }} Buku Fisik &bull; {{ $stats['ebooks'] ?? 0 }} E-book
-                </span>
-            </div>
+        <div class="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-10 py-10 sm:py-16 lg:py-20 text-center space-y-5 sm:space-y-6">
+            <p class="text-xs sm:text-sm font-bold text-tanah">
+                {{ $stats['books'] ?? count($books) }} Buku Fisik &middot; {{ $stats['ebooks'] ?? 0 }} E-book Gratis
+            </p>
 
-            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.35rem] font-bold leading-[1.12] text-white max-w-4xl mx-auto">
-                Yuk, temukan buku cerita dan pengetahuan seru di perpustakaan desa!
+            <h1 class="font-serif text-3xl sm:text-5xl lg:text-[3.25rem] font-bold leading-[1.15] text-white max-w-4xl mx-auto">
+                Selamat datang di {{ $profile['nama'] }}
             </h1>
 
-            <p class="text-lg sm:text-xl font-medium leading-relaxed text-white/90 max-w-2xl mx-auto">
-                Selamat datang di {{ $profile['nama'] }}. Anak-anak, pelajar, dan warga desa bisa langsung mencari buku favorit, membaca E-book, atau bertanya kepada Tanya Petra (Asisten Perpustakaan) tanpa perlu login.
+            <p class="text-base sm:text-xl font-medium leading-relaxed text-white/90 max-w-2xl mx-auto">
+                Cari buku cerita, baca e-book gratis langsung di sini, atau tanyakan stok buku ke Petra.
             </p>
 
             {{-- Keyword Pencarian Cepat (Ditempatkan di Atas Search Bar) --}}
             <div class="pt-1 space-y-2.5">
-                <p class="text-xs font-extrabold uppercase tracking-wider text-tanah">
-                    Klik kata kunci populer atau ketik di kolom pencarian:
+                <p class="text-xs font-semibold text-tanah">
+                    Kata kunci populer:
                 </p>
                 <div class="flex flex-wrap items-center justify-center gap-2">
                     @foreach(array_slice($quickQuestions, 0, 3) as $item)
@@ -58,7 +52,7 @@
                     method="GET"
                     role="search"
                     aria-label="Cari buku dan dongeng di beranda"
-                    class="flex items-center gap-2 rounded-2xl bg-kertas-putih p-1.5 pl-4 shadow-buku-hover border-2 border-white/80 focus-within:ring-4 focus-within:ring-tanah/40"
+                    class="flex items-center gap-1.5 sm:gap-2 rounded-2xl bg-kertas-putih p-1.5 pl-3 sm:pl-4 shadow-buku-hover border-2 border-white/80 focus-within:ring-4 focus-within:ring-tanah/40"
                 >
                     <svg class="h-5 w-5 shrink-0 text-pinus-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                         <circle cx="11" cy="11" r="7" />
@@ -69,11 +63,11 @@
                         x-model="query"
                         :name="mode === 'ebooks' ? 'q' : 'pertanyaan'"
                         placeholder="Cari judul dongeng, fabel, atau topik buku..."
-                        class="w-full border-0 bg-transparent px-1 py-2 text-sm sm:text-base font-medium text-tinta placeholder:text-tinta-abu/75 focus:outline-none focus:ring-0"
+                        class="min-w-0 w-full border-0 bg-transparent px-1 py-2 text-sm sm:text-base font-medium text-tinta placeholder:text-tinta-abu/75 focus:outline-none focus:ring-0"
                     >
                     <button
                         type="submit"
-                        class="shrink-0 rounded-xl bg-tanah px-5 py-2.5 text-sm font-extrabold text-tinta shadow-sm transition-colors hover:bg-[#F7B546]"
+                        class="shrink-0 rounded-xl bg-tanah px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-extrabold text-tinta shadow-sm transition-colors hover:bg-[#F7B546]"
                     >
                         Cari
                     </button>
@@ -136,67 +130,67 @@
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 space-y-8">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
-                    <span class="inline-block rounded-lg bg-terakota-soft px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-terakota-dark">
-                        Pilih Topik Kesukaanmu
-                    </span>
-                    <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-tinta">
+                    <p class="text-xs font-bold text-terakota-dark">
+                        Pilihan Topik Bacaan
+                    </p>
+                    <h2 class="mt-1 font-serif text-2xl sm:text-4xl font-bold text-tinta">
                         Mau membaca tentang apa hari ini?
                     </h2>
                 </div>
-                <p class="text-base font-semibold text-tinta-abu">Klik kartu topik untuk mencoba pencarian contoh.</p>
+                <p class="text-sm sm:text-base font-medium text-tinta-abu">Klik salah satu topik di bawah untuk melihat rekomendasi buku.</p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                <a href="{{ route('public.assistant', ['contoh' => 'cerita_sd']) }}" class="group rounded-2xl bg-gradient-to-br from-terakota to-[#DC5835] text-white p-6 space-y-3 shadow-buku transition-all hover:-translate-y-1.5 hover:shadow-buku-hover">
+                <a href="{{ route('public.assistant', ['contoh' => 'cerita_sd']) }}" class="group rounded-2xl bg-terakota text-white p-6 space-y-3 shadow-buku transition-all hover:-translate-y-1 hover:shadow-buku-hover">
                     <div class="flex items-center justify-between">
-                        <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white/25 backdrop-blur-sm">
+                        <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/20">
                             <svg class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
                             </svg>
                         </span>
-                        <span class="text-xs font-extrabold uppercase tracking-wide bg-white/20 rounded-full px-3 py-1 group-hover:bg-white group-hover:text-terakota-dark transition-colors">Jelajahi</span>
+                        <span class="text-xs font-bold text-white/90 group-hover:underline">Lihat &rarr;</span>
                     </div>
                     <h3 class="font-serif text-xl font-bold text-white">Cerita &amp; Dongeng Anak</h3>
-                    <p class="text-sm sm:text-base leading-relaxed text-white/90">Kisah persahabatan, fabel hewan, dan cerita rakyat seru untuk anak.</p>
+                    <p class="text-sm sm:text-base leading-relaxed text-white/90">Kisah persahabatan, fabel hewan, dan cerita rakyat untuk anak.</p>
                 </a>
 
-                <a href="{{ route('public.assistant', ['contoh' => 'hewan']) }}" class="group rounded-2xl bg-gradient-to-br from-daun to-[#2B874B] text-white p-6 space-y-3 shadow-buku transition-all hover:-translate-y-1.5 hover:shadow-buku-hover">
+                <a href="{{ route('public.assistant', ['contoh' => 'hewan']) }}" class="group rounded-2xl bg-daun text-white p-6 space-y-3 shadow-buku transition-all hover:-translate-y-1 hover:shadow-buku-hover">
                     <div class="flex items-center justify-between">
-                        <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white/25 backdrop-blur-sm">
+                        <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/20">
                             <svg class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
                             </svg>
                         </span>
-                        <span class="text-xs font-extrabold uppercase tracking-wide bg-white/20 rounded-full px-3 py-1 group-hover:bg-white group-hover:text-daun transition-colors">Jelajahi</span>
+                        <span class="text-xs font-bold text-white/90 group-hover:underline">Lihat &rarr;</span>
                     </div>
                     <h3 class="font-serif text-xl font-bold text-white">Hewan &amp; Alam Sekitar</h3>
                     <p class="text-sm sm:text-base leading-relaxed text-white/90">Mengenal satwa Nusantara, serangga kebun, dan alam pedesaan.</p>
                 </a>
 
-                <a href="{{ route('public.assistant', ['contoh' => 'tata_surya']) }}" class="group rounded-2xl bg-gradient-to-br from-langit to-[#1C719E] text-white p-6 space-y-3 shadow-buku transition-all hover:-translate-y-1.5 hover:shadow-buku-hover">
+                <a href="{{ route('public.assistant', ['contoh' => 'tata_surya']) }}" class="group rounded-2xl bg-langit text-white p-6 space-y-3 shadow-buku transition-all hover:-translate-y-1 hover:shadow-buku-hover">
                     <div class="flex items-center justify-between">
-                        <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white/25 backdrop-blur-sm">
+                        <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/20">
                             <svg class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
                                 <circle cx="12" cy="12" r="5" />
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M2.5 14.5c2.5 2.5 7 2 11.5-1s7-7 7.5-9.5" />
                             </svg>
                         </span>
-                        <span class="text-xs font-extrabold uppercase tracking-wide bg-white/20 rounded-full px-3 py-1 group-hover:bg-white group-hover:text-langit-dark transition-colors">Jelajahi</span>
+                        <span class="text-xs font-bold text-white/90 group-hover:underline">Lihat &rarr;</span>
                     </div>
                     <h3 class="font-serif text-xl font-bold text-white">Tata Surya &amp; Sains</h3>
-                    <p class="text-sm sm:text-base leading-relaxed text-white/90">Mengenal matahari, planet, eksperimen, dan pengetahuan pelajar.</p>
+                    <p class="text-sm sm:text-base leading-relaxed text-white/90">Mengenal matahari, planet, dan bacaan pengetahuan pelajar.</p>
                 </a>
 
-                <a href="{{ route('public.assistant', ['contoh' => 'sejarah']) }}" class="group rounded-2xl bg-gradient-to-br from-tanah to-[#E59318] text-tinta p-6 space-y-3 shadow-buku transition-all hover:-translate-y-1.5 hover:shadow-buku-hover">
+                <a href="{{ route('public.assistant', ['contoh' => 'sejarah']) }}" class="group rounded-2xl bg-tanah text-tinta p-6 space-y-3 shadow-buku transition-all hover:-translate-y-1 hover:shadow-buku-hover">
                     <div class="flex items-center justify-between">
-                        <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-tinta/10">
+                        <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-tinta/10">
                             <svg class="h-6 w-6 text-tinta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
                                 <circle cx="12" cy="12" r="9" />
                                 <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5" />
                             </svg>
                         </span>
-                        <span class="text-xs font-extrabold uppercase tracking-wide bg-tinta/10 rounded-full px-3 py-1 group-hover:bg-tinta group-hover:text-white transition-colors">Jelajahi</span>
+                        <span class="text-xs font-bold text-tinta/85 group-hover:underline">Lihat &rarr;</span>
                     </div>
                     <h3 class="font-serif text-xl font-bold text-tinta">Sejarah &amp; Budaya</h3>
                     <p class="text-sm sm:text-base leading-relaxed text-tinta/85">Bacaan sejarah, budaya daerah, pertanian, dan wawasan warga.</p>
@@ -207,14 +201,14 @@
 
     {{-- Galeri Sampul E-book & Dongeng Terbaru --}}
     @if(! empty($featuredEbooks))
-        <section class="paper-dots border-b border-kertas-garis py-14 sm:py-16">
-            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 space-y-8">
+        <section class="paper-dots border-b border-kertas-garis py-10 sm:py-14 lg:py-16">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 space-y-6 sm:space-y-8">
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                     <div class="space-y-2">
                         <span class="inline-block rounded-lg bg-tanah-soft border border-tanah/40 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-tanah-tua">
                             Rak Digital
                         </span>
-                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-tinta">
+                        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-tinta">
                             Dongeng &amp; E-book Terbaru Siap Baca
                         </h2>
                         <p class="text-base font-medium text-tinta-abu max-w-2xl">
@@ -227,11 +221,11 @@
                 </div>
 
                 <div class="bookshelf-plank pb-7">
-                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5">
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-5">
                         @foreach($featuredEbooks as $eb)
                             <a
                                 href="{{ route('public.ebooks', ['detail' => $eb['id']]) }}"
-                                class="group surface-card p-3 flex flex-col gap-3 transition-all hover:-translate-y-1.5 hover:shadow-buku-hover"
+                                class="group surface-card p-2.5 sm:p-3 flex flex-col gap-2.5 sm:gap-3 transition-all hover:-translate-y-1.5 hover:shadow-buku-hover"
                             >
                                 <div class="relative aspect-[3/4] w-full rounded-r-xl rounded-l-sm overflow-hidden border border-tinta/15 bg-kertas-gading shadow-sm">
                                     <img
@@ -257,8 +251,8 @@
     @endif
 
     {{-- Rak Buku Pilihan --}}
-    <section class="bg-langit-soft/45 border-b border-kertas-garis py-14 sm:py-16">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 space-y-8">
+    <section class="bg-langit-soft/45 border-b border-kertas-garis py-10 sm:py-14 lg:py-16">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 space-y-6 sm:space-y-8">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div class="space-y-2">
                     <div class="flex flex-wrap items-center gap-2.5">
@@ -267,7 +261,7 @@
                             {{ $stats['books'] ?? count($books) }} Judul Tercatat
                         </span>
                     </div>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-tinta">
+                    <h2 class="font-serif text-2xl sm:text-4xl font-bold text-tinta">
                         Intip sebagian koleksi buku di rak kami
                     </h2>
                     <p class="text-base font-medium text-tinta-abu max-w-2xl">
@@ -290,12 +284,12 @@
     </section>
 
     {{-- Layanan Perpustakaan & Peraturan Perpustakaan --}}
-    <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-14 sm:py-16">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div class="lg:col-span-7 space-y-6">
+    <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-10 sm:py-14 lg:py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-start">
+            <div class="lg:col-span-7 space-y-5 sm:space-y-6">
                 <div class="space-y-2">
                     <span class="inline-block rounded-lg bg-daun-soft px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-daun">Layanan Ruang Baca</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-tinta">
+                    <h2 class="font-serif text-2xl sm:text-4xl font-bold text-tinta">
                         Yang dapat dilakukan di perpustakaan
                     </h2>
                 </div>

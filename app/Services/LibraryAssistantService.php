@@ -97,25 +97,25 @@ class LibraryAssistantService
             $this->recordMissingSearchLog($question, $keywordSummary, $primaryEbook);
 
             $introNotFound = match (true) {
-                $primaryEbook && $extraEbooks->isNotEmpty() && $mode === 'anak' => 'Buku cetaknya belum ada di rak nih, tapi ada beberapa E-book seru yang bisa langsung kamu baca!',
-                $primaryEbook && $extraEbooks->isNotEmpty() => 'Buku fisik yang sesuai belum ditemukan di rak perpustakaan saat ini. Namun, kami menemukan beberapa pilihan E-book relevan yang dapat langsung Anda baca.',
-                $primaryEbook && $mode === 'anak' => 'Buku cetaknya belum ada di rak, tapi ada E-book yang mirip ceritamu lho!',
-                $primaryEbook => 'Buku fisik yang sesuai belum ditemukan di rak perpustakaan saat ini, namun tersedia alternatif E-book yang mendekati topik pencarian Anda.',
-                $mode === 'anak' => 'Yah, buku yang kamu cari belum ada di perpustakaan saat ini dan E-book yang mirip juga belum tersedia.',
-                default => 'Maaf, koleksi buku fisik maupun alternatif E-book yang sesuai dengan pencarian Anda belum tersedia pada katalog perpustakaan kami saat ini.',
+                $primaryEbook && $extraEbooks->isNotEmpty() && $mode === 'anak' => 'Buku cetaknya belum ada di rak nih, tapi ada beberapa e-book seru yang bisa langsung kamu baca di sini.',
+                $primaryEbook && $extraEbooks->isNotEmpty() => 'Buku fisik yang Anda cari belum tersedia di rak, tapi kami punya beberapa pilihan e-book yang relevan dan bisa langsung dibaca.',
+                $primaryEbook && $mode === 'anak' => 'Buku cetaknya belum ada di rak, tapi ada e-book dengan cerita yang mirip nih.',
+                $primaryEbook => 'Buku fisik yang Anda cari belum ada di rak saat ini, namun tersedia alternatif e-book dengan topik serupa.',
+                $mode === 'anak' => 'Maaf ya, buku dan e-book tentang itu belum ada di perpustakaan sekarang.',
+                default => 'Maaf, buku fisik maupun alternatif e-book yang sesuai belum tersedia di katalog kami saat ini.',
             };
 
             $ebookFoundNote = $mode === 'anak'
-                ? 'Yuk baca E-book ini langsung dari halaman Koleksi E-book!'
-                : 'Alternatif E-book ini dicari langsung dari katalog digital perpustakaan berdasarkan topik pertanyaan Anda.';
+                ? 'Langsung saja baca e-book ini di halaman Koleksi E-book!'
+                : 'Alternatif e-book ini diambil dari katalog digital perpustakaan sesuai topik pencarian Anda.';
 
             $ebookExtraNote = $mode === 'anak'
-                ? 'E-book seru lainnya yang cocok buat kamu!'
-                : 'Alternatif E-book lain yang masih relevan dengan topik pencarian Anda.';
+                ? 'Pilihan e-book lain yang masih nyambung.'
+                : 'Pilihan e-book lain yang masih relevan dengan topik pencarian Anda.';
 
             $ebookMissingNote = $mode === 'anak'
-                ? 'E-book yang cocok juga belum ada nih. Pertanyaanmu sudah dicatat supaya petugas bisa menambah bukunya nanti!'
-                : 'Alternatif E-book yang sesuai juga belum tersedia saat ini. Pertanyaan Anda telah dicatat pada History Pencarian Admin sebagai bahan pertimbangan pengadaan koleksi baru.';
+                ? 'E-book yang mirip juga belum ada. Pencarianmu sudah dicatat biar nanti petugas bisa carikan bukunya.'
+                : 'Alternatif e-book juga belum tersedia. Pencarian Anda sudah dicatat sebagai masukan pengadaan koleksi baru.';
 
             return [
                 'kondisi' => 3,
@@ -209,25 +209,25 @@ class LibraryAssistantService
             if ($isInStock) {
                 if ($mode === 'anak') {
                     if ($isMoodRequest) {
-                        $intro = 'Wah, ini buku cerita seru di rak buat kamu — plus ada beberapa pilihan seru lainnya di bawah!';
+                        $intro = 'Ini beberapa buku cerita seru yang lagi ada di rak. Pilih saja yang paling kamu suka!';
                     } elseif ($isSpecificTitle && $recommendedExtras->isNotEmpty()) {
-                        $intro = 'Hore! Buku yang kamu cari ketemu nih! Petra juga pilihkan buku lain yang seru buat kamu baca juga.';
+                        $intro = 'Bukunya ketemu di rak perpustakaan! Di bawah juga ada beberapa buku lain yang ceritanya mirip.';
                     } else {
-                        $intro = 'Hore! Bukunya ada di rak nih! Yuk cek juga pilihan buku menarik lainnya di bawah.';
+                        $intro = 'Bukunya ada di rak perpustakaan. Kamu juga bisa lihat pilihan buku lain di bawah ini.';
                     }
                 } else {
                     if ($isMoodRequest) {
-                        $intro = 'Berikut rekomendasi utama buku fisik dengan alur cerita menarik beserta daftar koleksi sejenis yang tersedia pada rak perpustakaan kami.';
+                        $intro = 'Berikut beberapa rekomendasi buku fisik dengan cerita menarik yang tersedia di rak perpustakaan kami.';
                     } elseif ($isSpecificTitle && $recommendedExtras->isNotEmpty()) {
-                        $intro = 'Judul buku yang Anda cari tersedia dalam katalog kami, disertai beberapa rekomendasi koleksi lain yang relevan sebagai bacaan tambahan.';
+                        $intro = 'Buku yang Anda cari tersedia di katalog kami, beserta beberapa pilihan buku lain yang masih berkaitan.';
                     } else {
-                        $intro = 'Berikut hasil pencarian koleksi buku fisik yang paling relevan beserta rekomendasi tambahan yang tercatat pada katalog perpustakaan kami.';
+                        $intro = 'Berikut buku fisik yang paling sesuai beserta beberapa rekomendasi lain di katalog kami.';
                     }
                 }
             } else {
                 $intro = $mode === 'anak'
-                    ? 'Bukunya ada di daftar perpustakaan, tapi lagi dipinjam teman lain (stok kosong). Coba cek buku lain atau E-book serunya di bawah ya!'
-                    : 'Judul buku yang Anda cari tercatat pada katalog perpustakaan kami, namun seluruh eksemplarnya sedang dipinjam (stok 0). Anda dapat melihat rekomendasi koleksi fisik terkait maupun alternatif E-book di bawah ini.';
+                    ? 'Bukunya ada di perpustakaan, tapi lagi dipinjam teman lain. Sambil menunggu, cek buku lain atau e-book di bawah ini ya.'
+                    : 'Buku yang Anda cari tercatat di katalog, namun seluruh stoknya sedang dipinjam (stok 0). Anda dapat melihat rekomendasi buku lain atau alternatif e-book di bawah ini.';
             }
         }
 
@@ -271,14 +271,14 @@ class LibraryAssistantService
         $extraEbooks = $ebooks->slice(1)->values();
 
         $cond2FoundNote = $mode === 'anak'
-            ? 'Sambil menunggu buku aslinya kembali, yuk baca E-book ini langsung di sini!'
-            : 'Alternatif E-book ini diambil langsung dari katalog digital perpustakaan sebagai bacaan pengganti sementara selagi stok fisik kosong.';
+            ? 'Sambil menunggu bukunya kembali, kamu bisa baca e-book ini dulu.'
+            : 'Alternatif e-book dari koleksi digital perpustakaan sebagai bacaan pengganti selagi stok fisik kosong.';
         $cond2ExtraNote = $mode === 'anak'
-            ? 'E-book lain yang juga seru dibaca!'
-            : 'Alternatif E-book lain yang relevan dengan topik pencarian Anda.';
+            ? 'E-book lain yang juga asyik dibaca.'
+            : 'Pilihan e-book lain yang masih sesuai dengan topik pencarian Anda.';
         $cond2MissingNote = $mode === 'anak'
-            ? 'E-book penggantinya belum ada saat ini. Nanti bisa tanya petugas kapan bukunya kembali ya!'
-            : 'Alternatif E-book untuk topik yang sama belum tersedia di koleksi digital kami. Anda dapat menanyakan estimasi jadwal pengembalian buku fisik ke petugas perpustakaan.';
+            ? 'E-book penggantinya belum ada. Bisa tanya petugas kapan bukunya kembali ya.'
+            : 'Alternatif e-book untuk topik ini belum tersedia. Anda dapat menanyakan jadwal pengembalian buku fisik kepada petugas.';
 
         return [
             'kondisi' => 2,
@@ -693,19 +693,19 @@ class LibraryAssistantService
 
             if ($mode === 'anak') {
                 if ($katLower === 'komik') {
-                    return "Komik seru dari Kak {$book->penulis}, gambar dan ceritanya asyik dibaca!";
+                    return "Komik dari Kak {$book->penulis}, gambar dan ceritanya seru dibaca!";
                 }
                 if (str_contains($judulLower, 'misteri') || str_contains($judulLower, 'hantu') || str_contains($judulLower, 'haunted') || str_contains($judulLower, 'teka')) {
-                    return "Cerita teka-teki seru dari Kak {$book->penulis} yang bikin penasaran!";
+                    return "Cerita teka-teki dari Kak {$book->penulis} yang bikin penasaran buat dibaca.";
                 }
                 if (str_contains($judulLower, 'petualangan') || str_contains($judulLower, 'pulau') || str_contains($judulLower, 'impian')) {
-                    return "Cerita petualangan seru dari Kak {$book->penulis}, yuk ikut baca!";
+                    return "Cerita petualangan dari Kak {$book->penulis}, seru diikuti sampai habis!";
                 }
                 if (in_array($katLower, ['fiksi', 'fiksi indonesia'], true)) {
-                    return "Buku cerita {$book->kategori} dari Kak {$book->penulis} yang seru buat dibaca santai!";
+                    return "Buku cerita dari Kak {$book->penulis} yang asyik dibaca pas waktu luang.";
                 }
 
-                return "Buku {$book->kategori} dari Kak {$book->penulis} ini punya banyak hal seru yang bikin kamu makin pintar!";
+                return "Buku {$book->kategori} dari Kak {$book->penulis} ini punya banyak cerita dan info menarik buat kamu.";
             }
 
             $rakDetail = $book->rak ? " dan tersimpan pada rak {$book->rak}" : '';
@@ -726,7 +726,7 @@ class LibraryAssistantService
         $topic = $keywordSummary !== '' ? $keywordSummary : $question;
 
         if ($mode === 'anak') {
-            return "Pas banget! Buku {$book->kategori} karya {$book->penulis} ini cocok buat kamu yang cari \"{$topic}\".";
+            return "Buku {$book->kategori} dari {$book->penulis} ini pas buat kamu yang lagi cari tentang \"{$topic}\".";
         }
 
         $rakInfo = $book->rak ? " (lokasi rak {$book->rak}, kode {$book->kode_buku})" : " (kode {$book->kode_buku})";
@@ -762,8 +762,8 @@ class LibraryAssistantService
         ])->values()->all();
 
         $modeRule = $mode === 'anak'
-            ? 'ATURAN MODE ANAK: Gunakan bahasa Indonesia yang sederhana, kalimat singkat, penjelasan mudah dipahami, ramah, ceria, dan konten yang sesuai usia anak SD. Jangan meminta maupun memasukkan identitas pribadi anak (nama, usia, alamat, sekolah) ke dalam jawaban.'
-            : 'ATURAN MODE UMUM: Gunakan bahasa Indonesia yang jelas, ramah, dan informatif; penjelasan boleh lebih terperinci (sebutkan konteks tema, kategori, penulis, atau lokasi rak bila relevan) sesuai kebutuhan pelajar dan masyarakat umum.';
+            ? 'ATURAN MODE ANAK: Gunakan bahasa Indonesia sehari-hari yang santai, ramah, dan gampang dipahami anak SD, seperti sedang mengobrol biasa. Pakai kalimat singkat tanpa kata-kata kaku atau istilah yang sulit. Jangan meminta atau menyebut identitas pribadi anak (nama, usia, alamat, sekolah).'
+            : 'ATURAN MODE UMUM: Gunakan bahasa Indonesia yang jelas, ramah, dan informatif; sertakan informasi tema, kategori, penulis, atau lokasi rak bila relevan bagi pelajar dan masyarakat umum.';
 
         if ($isSpecificTitle) {
             $selectionRule = '3. Pengguna menanyakan judul buku yang spesifik: WAJIB pilih SATU buku yang judulnya paling tepat cocok dengan permintaan pengguna sebagai "selected_book_id", DAN pilih hingga 3 ID buku relevan/sejenis lainnya pada "recommended_book_ids" sebagai rekomendasi tambahan (kosongkan [] hanya jika daftar hanya punya 1 buku).';

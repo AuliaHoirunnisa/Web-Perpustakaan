@@ -2,15 +2,15 @@
 
 <div
     :class="{{ $alpineItem }}.mode === 'anak'
-        ? 'border-4 border-tanah bg-gradient-to-br from-[#FFFDF7] to-[#FFF2D4] rounded-3xl'
+        ? 'border-2 border-tanah bg-[#FFFDF7] rounded-2xl'
         : 'border border-pinus/40 bg-white rounded-xl'"
     class="p-4 sm:p-5 space-y-3.5 shadow-buku transition-all"
 >
-    <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-dashed border-kertas-garis pb-2.5">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-kertas-garis pb-2.5">
         <span
             :class="{{ $alpineItem }}.mode === 'anak' ? 'text-terakota-dark text-sm' : 'text-pinus-dark text-xs'"
-            class="font-extrabold uppercase tracking-wider"
-            x-text="{{ $alpineItem }}.mode === 'anak' ? 'Asyik! Bukunya Ada di Rak!' : 'Hasil Katalog Buku Fisik (Utama)'"
+            class="font-bold"
+            x-text="{{ $alpineItem }}.mode === 'anak' ? 'Bukunya Ada di Rak' : 'Buku Fisik Utama'"
         ></span>
         <span class="inline-flex items-center gap-1.5 rounded-full border border-status-tersedia/35 bg-status-tersediaBg px-3 py-0.5 text-xs font-bold text-status-tersedia">
             <span class="h-2 w-2 rounded-full bg-status-tersedia" aria-hidden="true"></span>
@@ -82,8 +82,8 @@
     >
         <span
             :class="{{ $alpineItem }}.mode === 'anak' ? 'text-terakota-dark' : 'text-pinus-dark'"
-            class="font-extrabold"
-            x-text="{{ $alpineItem }}.mode === 'anak' ? 'Kenapa buku ini seru:' : 'Ringkasan & Relevansi Koleksi:'"
+            class="font-bold"
+            x-text="{{ $alpineItem }}.mode === 'anak' ? 'Tentang buku ini:' : 'Ringkasan koleksi:'"
         ></span>
         <span x-text="{{ $alpineItem }}.buku_fisik.alasan"></span>
     </div>
@@ -92,8 +92,8 @@
         <div class="border-t border-kertas-garis pt-3 space-y-2.5">
             <p
                 :class="{{ $alpineItem }}.mode === 'anak' ? 'text-terakota-dark' : 'text-pinus-dark'"
-                class="text-xs font-extrabold uppercase tracking-wider"
-                x-text="{{ $alpineItem }}.mode === 'anak' ? 'Rekomendasi Buku Seru Lainnya Buat Kamu:' : 'Rekomendasi Koleksi Terkait Lainnya:'"
+                class="text-xs font-bold"
+                x-text="{{ $alpineItem }}.mode === 'anak' ? 'Pilihan buku lain buat kamu:' : 'Rekomendasi buku terkait:'"
             ></p>
             <div class="grid grid-cols-1 gap-2.5">
                 <template x-for="extra in {{ $alpineItem }}.buku_fisik_lainnya" :key="extra.id">

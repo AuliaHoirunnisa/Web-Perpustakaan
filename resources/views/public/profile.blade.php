@@ -9,31 +9,28 @@
 @endphp
 <x-public-layout title="Profil Perpustakaan — Perpustakaan Desa Kampung Taman Barang">
     <article class="pb-2 paper-dots">
-        {{-- Header Foto Gedung Ukuran Semula dengan Latar Teks Kontras Jelas --}}
-        <header class="relative overflow-hidden bg-tinta text-white border-b-4 border-tanah min-h-[340px] sm:min-h-[420px] flex items-center">
+        {{-- Header Foto Gedung Lebih Ringkas dengan Resolusi Asli Tetap Tajam --}}
+        <header class="relative overflow-hidden bg-tinta text-white border-b-4 border-tanah min-h-[220px] sm:min-h-[280px] lg:min-h-[300px] flex items-center">
             <img
                 src="{{ asset('images/gedung-perpustakaan.jpg') }}"
                 alt="Bangunan {{ $profile['nama'] }}"
                 class="absolute inset-0 h-full w-full object-cover object-center"
             >
             <div
-                class="absolute inset-0 bg-gradient-to-r from-tinta/85 via-tinta/60 to-pinus-dark/45"
+                class="absolute inset-0 bg-gradient-to-r from-tinta/85 via-tinta/55 to-pinus-dark/40"
                 aria-hidden="true"
             ></div>
-            <div class="relative z-10 w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-14 sm:py-20">
-                <div class="max-w-2xl rounded-2xl bg-tinta/70 backdrop-blur-sm border border-white/15 p-6 sm:p-8 shadow-lg space-y-4">
-                    <div class="flex flex-wrap items-center gap-3">
-                        <span class="rounded-full bg-tanah px-4 py-1 text-xs font-extrabold uppercase tracking-wider text-tinta shadow-sm">
+            <div class="relative z-10 w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-8 sm:py-12">
+                <div class="max-w-lg rounded-2xl bg-tinta/65 backdrop-blur-sm border border-white/15 p-4 sm:p-5 shadow-lg space-y-2.5">
+                    <div>
+                        <span class="inline-block rounded-full bg-tanah px-3.5 py-1 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-tinta shadow-sm">
                             Profil Lembaga
                         </span>
-                        <span class="rounded-full bg-white/15 border border-white/25 px-3 py-1 text-xs font-bold text-white">
-                            Terbuka Gratis untuk Anak &amp; Warga Desa
-                        </span>
                     </div>
-                    <h1 class="font-serif text-3xl sm:text-5xl font-bold leading-tight text-white">
+                    <h1 class="font-serif text-2xl sm:text-3xl lg:text-[2.15rem] font-bold leading-tight text-white">
                         {{ $profile['nama'] }}
                     </h1>
-                    <p class="text-lg sm:text-xl font-medium leading-relaxed text-white/95">
+                    <p class="text-sm sm:text-base font-medium leading-relaxed text-white/95">
                         {{ $profile['tagline'] }}
                     </p>
                 </div>
@@ -62,7 +59,7 @@
                             <dt class="text-[11px] font-extrabold uppercase tracking-wide text-tinta-abu">Status Lembaga</dt>
                             <dd class="mt-0.5 text-tinta">{{ $profile['identitas']['status_lembaga'] }}</dd>
                         </div>
-                        <div class="border-t border-kertas-garis pt-2.5 grid grid-cols-2 gap-3">
+                        <div class="border-t border-kertas-garis pt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
                                 <dt class="text-[11px] font-extrabold uppercase tracking-wide text-tinta-abu">Tahun Berdiri</dt>
                                 <dd class="mt-0.5 font-semibold text-tinta">{{ $profile['identitas']['tahun_berdiri'] }}</dd>
@@ -96,9 +93,9 @@
                                                     [$jabatan, $namaPengelola] = array_pad(explode(':', $line, 2), 2, '');
                                                 @endphp
                                                 <tr class="border-b border-dashed border-kertas-garis/75 last:border-b-0">
-                                                    <td class="w-[42%] py-1 pr-2 align-top font-semibold text-tinta">{{ trim($jabatan) }}</td>
-                                                    <td class="w-3 py-1 align-top text-center font-semibold text-tinta">:</td>
-                                                    <td class="py-1 pl-1.5 align-top text-left text-tinta-abu">{{ trim($namaPengelola) }}</td>
+                                                    <td class="w-[44%] sm:w-[42%] py-1 pr-1.5 sm:pr-2 align-top text-xs sm:text-[13px] font-semibold text-tinta">{{ trim($jabatan) }}</td>
+                                                    <td class="w-3 py-1 align-top text-center text-xs sm:text-[13px] font-semibold text-tinta">:</td>
+                                                    <td class="py-1 pl-1.5 align-top text-left text-xs sm:text-[13px] text-tinta-abu">{{ trim($namaPengelola) }}</td>
                                                 </tr>
                                             @endforeach
                                         </tbody>
@@ -242,15 +239,15 @@
                         <table class="w-full text-left text-sm sm:text-base">
                             <thead class="bg-kertas-gading text-xs font-extrabold uppercase tracking-wider text-tinta-abu">
                                 <tr>
-                                    <th class="px-5 py-3">Hari</th>
-                                    <th class="px-5 py-3 text-right">Jam Layanan</th>
+                                    <th class="px-4 sm:px-5 py-3">Hari</th>
+                                    <th class="px-4 sm:px-5 py-3 text-right">Jam Layanan</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-kertas-garis">
                                 @foreach($profile['kontak']['jam_operasional'] as $jam)
                                     <tr>
-                                        <td class="px-5 py-3 font-bold text-tinta">{{ $jam['hari'] }}</td>
-                                        <td class="px-5 py-3 text-right font-semibold text-tinta-abu">{{ $jam['waktu'] }}</td>
+                                        <td class="px-4 sm:px-5 py-3 font-bold text-tinta">{{ $jam['hari'] }}</td>
+                                        <td class="px-4 sm:px-5 py-3 text-right font-semibold text-tinta-abu">{{ $jam['waktu'] }}</td>
                                     </tr>
                                 @endforeach
                             </tbody>

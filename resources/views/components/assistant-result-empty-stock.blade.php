@@ -73,7 +73,7 @@
                 </template>
                 <div class="min-w-0 flex-1 space-y-1.5">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="rounded-full bg-tanah px-3 py-0.5 text-xs font-extrabold text-tinta" x-text="{{ $alpineItem }}.mode === 'anak' ? 'Yuk Baca E-book Penggantinya!' : 'Alternatif E-book Tersedia'"></span>
+                        <span class="rounded-full bg-tanah px-3 py-0.5 text-xs font-bold text-tinta" x-text="{{ $alpineItem }}.mode === 'anak' ? 'Baca E-book Penggantinya' : 'Alternatif E-book Tersedia'"></span>
                         <span class="text-xs font-bold text-tinta-abu" x-text="{{ $alpineItem }}.ebook_alternatif.kategori"></span>
                     </div>
                     <h4 class="font-serif text-lg font-bold text-tinta" x-text="{{ $alpineItem }}.ebook_alternatif.judul"></h4>

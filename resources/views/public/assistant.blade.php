@@ -30,9 +30,9 @@
             },
             greetingForMode(mode) {
                 if (mode === 'anak') {
-                    return 'Hai teman baca! Yuk ngobrol dengan Petra di Mode Anak. Ketik judul buku atau cerita seru yang kamu suka—Petra bakal jawab pakai kata-kata yang gampang dipahami!';
+                    return 'Hai! Lagi mau cari buku cerita atau bacaan apa hari ini? Tulis saja judul atau topik yang kamu mau, nanti Petra bantu carikan.';
                 }
-                return 'Halo! Anda sedang menggunakan Mode Umum. Silakan ketik judul buku, penulis, atau topik bacaan untuk mendapatkan informasi stok, lokasi rak, dan penjelasan yang lebih terperinci.';
+                return 'Halo, selamat datang. Ketik judul buku, nama penulis, atau topik bacaan untuk mengecek stok, kode buku, dan letak raknya.';
             },
             init() {
                 try {
@@ -73,6 +73,7 @@
                 if (this.messages.length === 1 && !this.messages[0].payload) {
                     this.messages[0].intro = this.greetingForMode(mode);
                     this.messages[0].mode = mode;
+                    this.messages[0].time = mode === 'anak' ? 'Mode Anak' : 'Mode Umum';
                 }
             },
             persistConversations() {
@@ -88,7 +89,7 @@
                         id: Date.now(),
                         role: 'assistant',
                         mode: this.userMode,
-                        time: this.userMode === 'anak' ? 'Mode Anak • Sahabat Baca' : 'Mode Umum • Layanan Referensi',
+                        time: this.userMode === 'anak' ? 'Mode Anak' : 'Mode Umum',
                         intro: this.greetingForMode(this.userMode),
                         payload: null,
                     }
@@ -179,8 +180,8 @@
                     } else {
                         const activeMode = data.mode === 'anak' ? 'anak' : 'umum';
                         const badgeText = activeMode === 'anak'
-                            ? 'Mode Anak • Bahasa Santai & Ceria'
-                            : 'Mode Umum • Informasi Terperinci';
+                            ? 'Mode Anak'
+                            : 'Mode Umum';
 
                         this.messages.push({
                             id: Date.now() + 1,
@@ -206,42 +207,39 @@
         :class="userMode === 'anak' ? 'bg-[#FFF9E8]' : 'bg-[#F2F6F5]'"
         class="pb-14 transition-colors duration-300"
     >
-        {{-- Tajuk Meja Bantuan Pustakawan (Tema Kontras Mode Anak vs Mode Umum) --}}
+        {{-- Tajuk Halaman Tanya Petra (Warna Lembut & Tidak Berlebihan) --}}
         <section
             :class="userMode === 'anak'
-                ? 'bg-gradient-to-r from-[#EE6C45] via-[#F28238] to-[#F4A62A] border-tanah'
-                : 'bg-gradient-to-r from-[#134E42] via-[#1B6454] to-[#1D4E6E] border-langit'"
-            class="text-white border-b-4 transition-all duration-300"
+                ? 'bg-[#D96B38] border-tanah'
+                : 'bg-pinus-dark border-langit'"
+            class="text-white border-b-4 transition-colors duration-300"
         >
-            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-9 sm:py-11 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                <div class="flex items-start sm:items-center gap-6 max-w-3xl">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-7 sm:py-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6">
+                <div class="flex items-center gap-3.5 sm:gap-6 max-w-3xl">
                     <div
-                        :class="userMode === 'anak' ? 'rounded-full bg-white/25 p-2 ring-4 ring-tanah/70' : 'rounded-2xl bg-white/10 p-2 border border-white/20'"
-                        class="hidden sm:flex items-center justify-center shrink-0 transition-all"
+                        :class="userMode === 'anak' ? 'rounded-2xl bg-white/20 p-1.5 sm:p-2' : 'rounded-2xl bg-white/10 p-1.5 sm:p-2 border border-white/15'"
+                        class="flex items-center justify-center shrink-0 transition-all"
                     >
-                        <img src="{{ asset('images/petra-avatar.png') }}" alt="Ikon Petra Asisten Perpustakaan" class="w-24 h-24 sm:w-28 sm:h-28 object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.22)]">
+                        <img src="{{ asset('images/petra-avatar.png') }}" alt="Ikon Petra Asisten Perpustakaan" class="w-14 h-14 sm:w-24 sm:h-24 object-contain">
                     </div>
-                    <div class="space-y-2.5">
+                    <div class="space-y-2">
                         <div class="flex flex-wrap items-center gap-2">
-                            <span class="rounded-full bg-tanah px-3.5 py-0.5 text-xs font-extrabold uppercase tracking-wider text-tinta">
-                                Asisten Perpustakaan
-                            </span>
                             <span
-                                :class="userMode === 'anak' ? 'bg-white text-terakota-dark' : 'bg-white/20 text-white border border-white/25'"
-                                class="rounded-full px-3.5 py-0.5 text-xs font-extrabold"
-                                x-text="userMode === 'anak' ? 'MODE ANAK • SANTAI & CERIA' : 'MODE UMUM • LENGKAP & INFORMATIF'"
+                                :class="userMode === 'anak' ? 'bg-white/20 text-white' : 'bg-white/15 text-white'"
+                                class="rounded-lg px-3 py-0.5 text-xs font-bold"
+                                x-text="userMode === 'anak' ? 'Meja Bantuan • Mode Anak' : 'Meja Bantuan • Mode Umum'"
                             >
-                                MODE ANAK • SANTAI &amp; CERIA
+                                Meja Bantuan
                             </span>
                         </div>
-                        <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white">
+                        <h1 class="font-serif text-2xl sm:text-4xl lg:text-5xl font-bold text-white">
                             Tanya Petra
                         </h1>
                         <p
-                            class="text-base sm:text-lg font-medium leading-relaxed text-white/95"
+                            class="text-sm sm:text-lg font-medium leading-relaxed text-white/95"
                             x-text="userMode === 'anak'
-                                ? 'Hai! Lagi cari cerita seru atau buku bergambar? Ngobrol sama Petra pakai bahasa santai saja—nanti Petra carikan buku seru dan teman bacaannya di rak!'
-                                : 'Layanan informasi koleksi Perpustakaan Desa Kampung Taman Barang. Ajukan pencarian berdasarkan judul, penulis, atau subjek untuk memperoleh rincian stok, kode buku, lokasi rak, serta rekomendasi koleksi terkait.'"
+                                ? 'Mau cari buku cerita atau komik seru? Tulis saja yang lagi kamu cari, nanti Petra carikan bukunya di rak.'
+                                : 'Cari informasi ketersediaan buku, kode katalog, dan letak rak di Perpustakaan Desa Kampung Taman Barang.'"
                         ></p>
                     </div>
                 </div>
@@ -278,13 +276,13 @@
                     @click="setUserMode('anak')"
                     :aria-pressed="(userMode === 'anak').toString()"
                     :class="userMode === 'anak'
-                        ? 'border-4 border-terakota bg-gradient-to-r from-[#FFF0DC] to-[#FFE4B8] shadow-buku-hover scale-[1.01]'
-                        : 'border-2 border-kertas-garis bg-white/90 hover:border-tanah opacity-85 hover:opacity-100'"
-                    class="rounded-3xl p-4 sm:p-5 text-left flex items-center gap-4 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terakota"
+                        ? 'border-2 border-terakota bg-[#FFF3E0] shadow-buku'
+                        : 'border border-kertas-garis bg-white/90 hover:border-tanah opacity-90 hover:opacity-100'"
+                    class="rounded-2xl p-4 sm:p-5 text-left flex items-center gap-4 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-terakota"
                 >
                     <span
                         :class="userMode === 'anak' ? 'bg-terakota text-white' : 'bg-terakota-soft text-terakota-dark'"
-                        class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-sm transition-colors"
+                        class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-colors"
                     >
                         <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                             <circle cx="12" cy="12" r="9" />
@@ -298,12 +296,12 @@
                             <span class="font-serif text-lg sm:text-xl font-bold text-tinta">Mode Anak</span>
                             <span
                                 :class="userMode === 'anak' ? 'bg-terakota text-white' : 'bg-kertas-gading text-tinta-abu'"
-                                class="rounded-full px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider"
+                                class="rounded-lg px-2.5 py-0.5 text-[11px] font-bold"
                                 x-text="userMode === 'anak' ? 'Aktif' : 'Pilih'"
                             ></span>
                         </div>
                         <p class="mt-0.5 text-xs sm:text-sm font-medium text-tinta-abu">
-                            Tampilan ceria &amp; hangat, kalimat pendek santai, mudah dipahami anak-anak SD.
+                            Pakai bahasa sehari-hari yang santai dan gampang dipahami anak-anak.
                         </p>
                     </div>
                 </button>
@@ -313,13 +311,13 @@
                     @click="setUserMode('umum')"
                     :aria-pressed="(userMode === 'umum').toString()"
                     :class="userMode === 'umum'
-                        ? 'border-4 border-pinus bg-gradient-to-r from-[#E6F4F0] to-[#E2EFF7] shadow-buku-hover scale-[1.01]'
-                        : 'border-2 border-kertas-garis bg-white/90 hover:border-pinus/50 opacity-85 hover:opacity-100'"
+                        ? 'border-2 border-pinus bg-[#EAF4F1] shadow-buku'
+                        : 'border border-kertas-garis bg-white/90 hover:border-pinus/50 opacity-90 hover:opacity-100'"
                     class="rounded-2xl p-4 sm:p-5 text-left flex items-center gap-4 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-pinus"
                 >
                     <span
                         :class="userMode === 'umum' ? 'bg-pinus text-white' : 'bg-pinus-soft text-pinus-dark'"
-                        class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl shadow-sm transition-colors"
+                        class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-colors"
                     >
                         <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M2 6.5A2.5 2.5 0 0 1 4.5 4H11v16H4.5A2.5 2.5 0 0 1 2 17.5v-11Z" />
@@ -331,12 +329,12 @@
                             <span class="font-serif text-lg sm:text-xl font-bold text-tinta">Mode Umum</span>
                             <span
                                 :class="userMode === 'umum' ? 'bg-pinus text-white' : 'bg-kertas-gading text-tinta-abu'"
-                                class="rounded-full px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider"
+                                class="rounded-lg px-2.5 py-0.5 text-[11px] font-bold"
                                 x-text="userMode === 'umum' ? 'Aktif' : 'Pilih'"
                             ></span>
                         </div>
                         <p class="mt-0.5 text-xs sm:text-sm font-medium text-tinta-abu">
-                            Tampilan katalog rapi &amp; terstruktur, menampilkan kode buku, rak, stok, dan detail lengkap.
+                            Menampilkan kode buku, letak rak, jumlah stok, dan penjelasan lengkap.
                         </p>
                     </div>
                 </button>
@@ -359,11 +357,11 @@
                     class="overflow-hidden shadow-buku transition-all"
                 >
                     <div
-                        :class="userMode === 'anak' ? 'bg-gradient-to-r from-terakota to-[#EA9328]' : 'bg-pinus-dark'"
+                        :class="userMode === 'anak' ? 'bg-terakota' : 'bg-pinus-dark'"
                         class="px-5 py-3.5 flex items-center justify-between text-white transition-colors"
                     >
-                        <h2 class="font-serif text-lg font-bold text-white" x-text="userMode === 'anak' ? 'Obrolan Kamu' : 'Riwayat Konsultasi'">Riwayat Percakapan</h2>
-                        <span class="text-xs font-bold text-tanah-soft" x-text="userMode === 'anak' ? 'Simpan Otomatis' : 'Sesi Browser'"></span>
+                        <h2 class="font-serif text-lg font-bold text-white" x-text="userMode === 'anak' ? 'Obrolan Sebelumnya' : 'Riwayat Pencarian'">Riwayat Percakapan</h2>
+                        <span class="text-xs font-semibold text-white/85" x-text="userMode === 'anak' ? 'Tersimpan' : 'Sesi ini'"></span>
                     </div>
 
                     <div class="p-4 space-y-3">
@@ -434,24 +432,19 @@
                 :class="userMode === 'anak'
                     ? 'rounded-[28px] border-4 border-tanah bg-[#FFFDF7] shadow-buku-hover'
                     : 'rounded-xl border border-pinus/35 bg-white shadow-buku'"
-                class="lg:col-span-8 overflow-hidden flex flex-col min-h-[600px] transition-all"
+                class="lg:col-span-8 overflow-hidden flex flex-col min-h-[440px] sm:min-h-[600px] transition-all"
                 aria-label="Area Percakapan Asisten Perpustakaan"
             >
                 <div
-                    :class="userMode === 'anak' ? 'bg-gradient-to-r from-[#FFF2D9] to-[#FFE7C2] border-b-2 border-tanah/50' : 'bg-[#EAF3F0] border-b border-pinus/20'"
-                    class="px-5 sm:px-6 py-4 space-y-2 transition-colors"
+                    :class="userMode === 'anak' ? 'bg-[#FFF3E0] border-b border-tanah/45' : 'bg-[#EAF3F0] border-b border-pinus/20'"
+                    class="px-4 sm:px-6 py-3.5 sm:py-4 space-y-2 transition-colors"
                 >
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <p
                             :class="userMode === 'anak' ? 'text-terakota-dark' : 'text-pinus-dark'"
-                            class="text-xs font-extrabold uppercase tracking-wider"
-                            x-text="userMode === 'anak' ? 'Klik Ide Cerita Seru untuk Anak:' : 'Pencarian Cepat Koleksi (Mode Umum):'"
+                            class="text-xs font-bold"
+                            x-text="userMode === 'anak' ? 'Contoh pertanyaan buat Petra:' : 'Contoh pertanyaan:'"
                         ></p>
-                        <span
-                            :class="userMode === 'anak' ? 'bg-terakota text-white' : 'bg-pinus text-white'"
-                            class="rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider"
-                            x-text="userMode === 'anak' ? 'Bahasa Ceria' : 'Detail Katalog'"
-                        ></span>
                     </div>
                     <div class="flex flex-wrap gap-2">
                         <template x-for="promptText in modePrompts" :key="promptText">
@@ -469,7 +462,7 @@
                 </div>
 
                 {{-- Daftar Pesan & Kartu Rekomendasi --}}
-                <div x-ref="chatFeed" class="flex-1 p-5 sm:p-6 space-y-6 overflow-y-auto max-h-[580px]">
+                <div x-ref="chatFeed" class="flex-1 p-3.5 sm:p-6 space-y-4 sm:space-y-6 overflow-y-auto max-h-[60vh] sm:max-h-[580px]">
                     <template x-for="msg in messages" :key="msg.id">
                         <div>
                             <template x-if="msg.role === 'user'">
@@ -515,7 +508,7 @@
                                             :class="(msg.payload?.mode || msg.mode || userMode) === 'anak'
                                                 ? 'bg-terakota-soft text-terakota-dark rounded-full px-2.5 py-0.5'
                                                 : 'bg-pinus-soft text-pinus-dark rounded-md px-2.5 py-0.5'"
-                                            x-text="msg.time"
+                                            x-text="(msg.payload?.mode || msg.mode || userMode) === 'anak' ? 'Mode Anak' : 'Mode Umum'"
                                         ></span>
                                     </div>
 
@@ -553,7 +546,7 @@
                 {{-- Kolom Mengetik Pertanyaan --}}
                 <form
                     @submit.prevent="submitQuestionText(questionInput)"
-                    class="border-t border-kertas-garis bg-kertas-gading/60 p-5 space-y-2.5"
+                    class="border-t border-kertas-garis bg-kertas-gading/60 p-3.5 sm:p-5 space-y-2.5"
                 >
                     <label for="pertanyaan-asisten" class="block text-xs font-extrabold uppercase tracking-wide text-tinta-abu">
                         Tulis pertanyaan kamu di sini

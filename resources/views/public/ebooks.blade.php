@@ -6,11 +6,22 @@
             selectedCategory: 'semua',
             sortBy: 'judul_asc',
             currentPage: 1,
-            perPage: 24,
+            perPage: window.innerWidth < 640 ? 9 : 24,
             detailModal: false,
             readerModal: false,
             activeEbook: null,
+            updatePerPage() {
+                const target = window.innerWidth < 640 ? 9 : 24;
+                if (this.perPage !== target) {
+                    this.perPage = target;
+                    if (this.currentPage > this.totalPages) {
+                        this.currentPage = 1;
+                    }
+                }
+            },
             init() {
+                this.updatePerPage();
+                window.addEventListener('resize', () => this.updatePerPage());
                 this.$watch('search', () => { this.currentPage = 1; });
                 this.$watch('selectedCategory', () => { this.currentPage = 1; });
                 this.$watch('sortBy', () => { this.currentPage = 1; });
@@ -87,11 +98,11 @@
                 this.currentPage = 1;
             }
         }"
-        class="pb-16 paper-dots"
+        class="pb-24 sm:pb-16 paper-dots"
     >
         {{-- Header Rak Digital Cerah --}}
         <section class="hero-tanah-pattern text-tinta border-b-4 border-terakota">
-            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-10 sm:py-14 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-8 sm:py-12 grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-center">
                 <div class="md:col-span-8 space-y-3">
                     <div class="flex flex-wrap items-center gap-2.5">
                         <span class="rounded-full bg-white px-4 py-1 text-xs font-extrabold uppercase tracking-wider text-tinta shadow-sm">
@@ -109,8 +120,8 @@
                     </p>
                 </div>
                 <div class="md:col-span-4 flex justify-center md:justify-end">
-                    <div class="rounded-3xl bg-white p-5 shadow-buku">
-                        <x-library-illustration variant="open-book" class="w-40 h-auto" />
+                    <div class="rounded-3xl bg-white p-3.5 sm:p-5 shadow-buku">
+                        <x-library-illustration variant="open-book" class="w-28 sm:w-40 h-auto" />
                     </div>
                 </div>
             </div>
@@ -118,8 +129,8 @@
         </section>
 
         {{-- Kontrol Pencarian, Filter Kategori, dan Urutan --}}
-        <section id="ebook-filter-section" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 pt-8 space-y-5">
-            <div class="surface-card p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+        <section id="ebook-filter-section" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 pt-6 sm:pt-8 space-y-5">
+            <div class="surface-card p-4 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-3.5 sm:gap-4 items-end">
                 <div class="md:col-span-5">
                     <label for="ebook-search" class="block text-xs font-extrabold uppercase tracking-wide text-tinta-abu mb-1.5">
                         Cari Judul atau Kata Kunci
@@ -195,11 +206,11 @@
         {{-- Rak Koleksi E-book --}}
         <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 pt-6 space-y-6">
             <div x-show="filteredEbooks.length > 0" class="bookshelf-plank pb-8">
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                     <template x-for="ebook in visibleEbooks" :key="ebook.id">
                         <article class="group surface-card overflow-hidden flex flex-col justify-between transition-all hover:shadow-buku-hover hover:-translate-y-1">
-                            <div class="p-5 sm:p-6 flex gap-4 sm:gap-5">
-                                <div class="relative w-28 h-40 shrink-0 rounded-r-xl rounded-l-sm border border-tinta/15 overflow-hidden shadow-buku bg-kertas-gading">
+                            <div class="p-4 sm:p-6 flex gap-3.5 sm:gap-5">
+                                <div class="relative w-24 h-36 sm:w-28 sm:h-40 shrink-0 rounded-r-xl rounded-l-sm border border-tinta/15 overflow-hidden shadow-buku bg-kertas-gading">
                                     <template x-if="ebook.cover_url">
                                         <img
                                             :src="ebook.cover_url"
@@ -245,7 +256,7 @@
                                 </div>
                             </div>
 
-                            <div class="border-t border-kertas-garis bg-kertas-gading/50 px-6 py-3.5 flex items-center justify-between gap-3">
+                            <div class="border-t border-kertas-garis bg-kertas-gading/50 px-4 sm:px-6 py-3 sm:py-3.5 flex items-center justify-between gap-2.5 sm:gap-3">
                                 <button
                                     type="button"
                                     @click="openDetail(ebook)"
@@ -337,7 +348,7 @@
             <template x-if="activeEbook">
                 <div class="space-y-5">
                     <div class="flex flex-col sm:flex-row gap-5">
-                        <div class="relative w-32 h-44 shrink-0 rounded-r-xl rounded-l-sm border border-tinta/15 overflow-hidden shadow-buku bg-kertas-gading">
+                        <div class="relative w-32 h-44 mx-auto sm:mx-0 shrink-0 rounded-r-xl rounded-l-sm border border-tinta/15 overflow-hidden shadow-buku bg-kertas-gading">
                             <template x-if="activeEbook.cover_url">
                                 <img
                                     :src="activeEbook.cover_url"
@@ -362,7 +373,7 @@
                         <div class="space-y-2.5">
                             <p class="text-xs font-extrabold uppercase tracking-wider text-pinus-dark" x-text="activeEbook.kategori"></p>
                             <h3 class="font-serif text-2xl font-bold text-tinta" x-text="activeEbook.judul"></h3>
-                            <dl class="grid grid-cols-2 gap-x-6 gap-y-2 text-sm pt-1">
+                            <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm pt-1">
                                 <div>
                                     <dt class="text-xs font-bold text-tinta-abu">Penulis</dt>
                                     <dd class="font-bold text-tinta" x-text="activeEbook.penulis"></dd>
@@ -435,7 +446,7 @@
                             </div>
                             <iframe
                                 :src="activeEbook.pdf_url"
-                                class="w-full h-[28rem] rounded-xl border border-kertas-garis bg-kertas-putih"
+                                class="w-full h-[65vh] sm:h-[28rem] rounded-xl border border-kertas-garis bg-kertas-putih"
                                 title="Pembaca PDF E-book"
                             ></iframe>
                         </div>

@@ -13,7 +13,7 @@
                     id: 1,
                     role: 'assistant',
                     mode: 'anak',
-                    intro: 'Hai! Pilih Mode Anak atau Mode Umum, lalu tanya judul atau cerita seru yang lagi kamu cari ya!',
+                    intro: 'Hai! Lagi cari buku apa? Pilih Mode Anak atau Mode Umum, lalu ketik judul atau ceritanya ya.',
                     payload: null,
                 }
             ],
@@ -22,8 +22,8 @@
                 if (this.messages.length === 1 && !this.messages[0].payload) {
                     this.messages[0].mode = this.mode;
                     this.messages[0].intro = this.mode === 'anak'
-                        ? 'Hai! Kamu sedang di Mode Anak. Ketik judul atau cerita seru yang kamu suka ya!'
-                        : 'Halo! Anda sedang di Mode Umum. Ketik judul, penulis, atau topik untuk melihat detail stok & lokasi rak.';
+                        ? 'Hai! Ketik judul buku atau cerita yang lagi kamu cari ya.'
+                        : 'Halo, ketik judul buku, penulis, atau topik untuk cek stok dan letak rak.';
                 }
             },
             async sendQuestion(text) {
@@ -77,7 +77,7 @@
                 });
             }
         }"
-        class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3"
+        class="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-30 flex flex-col items-end gap-2 sm:gap-3"
     >
         {{-- Panel Obrolan Mengambang --}}
         <section
@@ -86,21 +86,21 @@
             x-transition.origin.bottom.right
             aria-label="Asisten Perpustakaan"
             :class="mode === 'anak'
-                ? 'rounded-3xl border-[3px] border-tanah bg-[#FFFDF7]'
+                ? 'rounded-2xl border-2 border-tanah bg-[#FFFDF7]'
                 : 'rounded-xl border border-pinus/40 bg-white'"
-            class="w-[calc(100vw-2.5rem)] sm:w-[410px] shadow-buku-hover overflow-hidden flex flex-col max-h-[78vh] transition-all"
+            class="w-[calc(100vw-1.5rem)] sm:w-[400px] shadow-buku-hover overflow-hidden flex flex-col max-h-[82vh] sm:max-h-[78vh] transition-all"
         >
             <div
                 :class="mode === 'anak'
-                    ? 'bg-gradient-to-r from-[#EE6C45] to-[#F4A62A] border-tanah'
-                    : 'bg-gradient-to-r from-[#134E42] to-[#1D4E6E] border-pinus-gelap'"
+                    ? 'bg-[#D96B38] border-tanah'
+                    : 'bg-pinus-dark border-pinus-gelap'"
                 class="text-white px-4 py-3.5 flex items-center justify-between gap-2 border-b-2 transition-colors"
             >
                 <div class="flex items-center gap-2.5 min-w-0">
                     <img src="{{ asset('images/petra-avatar.png') }}" alt="Petra" class="h-11 w-11 shrink-0 object-contain drop-shadow-sm">
                     <div class="min-w-0">
                         <h2 class="font-serif text-base font-bold text-white leading-tight">Tanya Petra</h2>
-                        <p class="text-[11px] font-medium text-white/90 truncate" x-text="mode === 'anak' ? 'Mode Anak • Bahasa Santai & Ceria' : 'Mode Umum • Info Lengkap'"></p>
+                        <p class="text-[11px] font-medium text-white/90 truncate" x-text="mode === 'anak' ? 'Bahasa santai untuk anak' : 'Info stok dan letak rak'"></p>
                     </div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
@@ -226,7 +226,7 @@
             <img
                 src="{{ asset('images/tanya-petra.png') }}"
                 alt="Tanya Petra — Asisten Perpustakaan"
-                class="h-24 sm:h-[108px] w-auto drop-shadow-[0_12px_22px_rgba(28,101,140,0.34)]"
+                class="h-[62px] sm:h-[82px] w-auto drop-shadow-[0_8px_16px_rgba(28,101,140,0.3)]"
             >
             <span class="sr-only">Tanya Petra — Asisten Perpustakaan</span>
         </button>

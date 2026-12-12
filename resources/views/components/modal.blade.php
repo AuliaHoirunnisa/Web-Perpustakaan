@@ -8,7 +8,7 @@
     x-show="{{ $name }}"
     x-cloak
     x-on:keydown.escape.window="{{ $name }} = false"
-    class="fixed inset-0 z-40 overflow-y-auto px-4 py-8 sm:py-12"
+    class="fixed inset-0 z-50 overflow-y-auto px-3.5 py-6 sm:px-4 sm:py-12"
     role="dialog"
     aria-modal="true"
 >
@@ -39,7 +39,7 @@
             </button>
         </div>
 
-        <div class="p-5 sm:p-6">
+        <div class="p-4 sm:p-6">
             {{ $slot }}
         </div>
     </div>
