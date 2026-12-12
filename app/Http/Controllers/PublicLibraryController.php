@@ -130,8 +130,8 @@ class PublicLibraryController extends Controller
                         'sampul_aksen' => $e->sampul_aksen,
                         'ringkasan' => $e->ringkasan ?? '',
                         'pratinjau_bab' => $e->pratinjau_bab ?? [],
-                        'pdf_url' => $e->file_path ? route('public.ebooks.pdf', $e) : null,
-                        'cover_url' => $e->cover_path ? route('public.ebooks.cover', $e) : null,
+                        'pdf_url' => $e->file_path ? route('public.ebooks.pdf', $e, false) : null,
+                        'cover_url' => $e->cover_path ? route('public.ebooks.cover', $e, false) : null,
                     ])->all();
                 }
             }

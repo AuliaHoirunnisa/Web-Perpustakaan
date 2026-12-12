@@ -1,8 +1,11 @@
 import Alpine from 'alpinejs';
+import inlinePdfReader from './pdfReader';
 
 window.Alpine = Alpine;
 
 document.addEventListener('alpine:init', () => {
+    Alpine.data('inlinePdfReader', inlinePdfReader);
+
     Alpine.store('previewNotice', {
         open: false,
         title: 'Mode Pratinjau — belum terhubung ke database',

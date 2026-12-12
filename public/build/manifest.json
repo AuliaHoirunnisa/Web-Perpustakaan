@@ -1,11 +1,18 @@
 {
+  "node_modules/pdfjs-dist/build/pdf.worker.min.js": {
+    "file": "assets/pdf.worker.min-feabdf30.js",
+    "src": "node_modules/pdfjs-dist/build/pdf.worker.min.js"
+  },
   "resources/css/app.css": {
-    "file": "assets/app-5d15af00.css",
+    "file": "assets/app-6c058688.css",
     "isEntry": true,
     "src": "resources/css/app.css"
   },
   "resources/js/app.js": {
-    "file": "assets/app-1c92b05e.js",
+    "assets": [
+      "assets/pdf.worker.min-feabdf30.js"
+    ],
+    "file": "assets/app-9a3b71af.js",
     "isEntry": true,
     "src": "resources/js/app.js"
   }

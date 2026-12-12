@@ -436,19 +436,41 @@
                         </div>
                     </template>
 
-                    <template x-if="activeEbook.status_file === 'tersedia_pdf' && activeEbook.pdf_url">
-                        <div class="space-y-4">
-                            <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-pinus/25 bg-pinus-soft px-4 py-2.5 text-sm">
-                                <span class="font-semibold text-pinus-dark">Berkas PDF siap dibaca langsung di halaman ini.</span>
-                                <a :href="activeEbook.pdf_url" target="_blank" rel="noopener" class="font-bold text-pinus-dark underline underline-offset-2">
-                                    Buka PDF di Tab Baru
+                    <template x-if="readerModal && activeEbook && activeEbook.status_file === 'tersedia_pdf' && activeEbook.pdf_url">
+                        <div x-data="inlinePdfReader(activeEbook.pdf_url)" class="space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-pinus/25 bg-pinus-soft px-3.5 py-2.5 text-xs sm:text-sm">
+                                <span class="font-semibold text-pinus-dark">
+                                    <span x-show="loading">Memuat halaman PDF...</span>
+                                    <span x-show="!loading && !error" x-cloak>
+                                        <span x-text="totalPages"></span> halaman siap dibaca (gulir ke bawah)
+                                    </span>
+                                    <span x-show="error" x-cloak class="text-status-kosong">Gagal memuat pratinjau langsung</span>
+                                </span>
+
+                                <div class="flex items-center gap-2">
+                                    <div x-show="!loading && !error" x-cloak class="inline-flex items-center rounded-lg border border-pinus/25 bg-white px-1 py-0.5 text-xs font-bold text-tinta">
+                                        <button type="button" @click="setZoom(zoom - 0.2)" class="px-1.5 py-0.5 hover:bg-kertas-gading rounded" aria-label="Perkecil halaman">&minus;</button>
+                                        <button type="button" @click="setZoom(1)" class="px-1.5 py-0.5 hover:bg-kertas-gading rounded" x-text="`${Math.round(zoom * 100)}%`"></button>
+                                        <button type="button" @click="setZoom(zoom + 0.2)" class="px-1.5 py-0.5 hover:bg-kertas-gading rounded" aria-label="Perbesar halaman">+</button>
+                                    </div>
+                                    <a :href="activeEbook.pdf_url" target="_blank" rel="noopener" class="font-bold text-pinus-dark underline underline-offset-2 whitespace-nowrap">
+                                        Buka PDF di Tab Baru
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div
+                                x-show="!error"
+                                x-ref="pagesContainer"
+                                class="w-full h-[65vh] sm:h-[29rem] overflow-auto rounded-xl border border-kertas-garis bg-[#E8E4DA] p-2.5 sm:p-4 space-y-3"
+                            ></div>
+
+                            <div x-show="error" x-cloak class="rounded-xl border border-status-kosong/35 bg-status-kosongBg p-4 text-sm text-tinta space-y-2">
+                                <p x-text="error"></p>
+                                <a :href="activeEbook.pdf_url" target="_blank" rel="noopener" class="btn-primary py-2 px-4 text-xs sm:text-sm">
+                                    Buka PDF Sekarang
                                 </a>
                             </div>
-                            <iframe
-                                :src="activeEbook.pdf_url"
-                                class="w-full h-[65vh] sm:h-[28rem] rounded-xl border border-kertas-garis bg-kertas-putih"
-                                title="Pembaca PDF E-book"
-                            ></iframe>
                         </div>
                     </template>
 
