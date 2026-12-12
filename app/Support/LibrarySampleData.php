@@ -17,8 +17,8 @@ class LibrarySampleData
             'nama' => 'Perpustakaan Desa Kampung Taman Barang',
             'singkatan' => 'Perpusdes Taman Barang',
             'tagline' => 'Ruang baca bersama bagi anak-anak, remaja, dan warga desa.',
-            'is_placeholder' => true,
-            'catatan_placeholder' => 'Sejarah singkat, lokasi wilayah, dan jam buka telah diisi. Beberapa data lain seperti visi, misi, nomor telepon, email, dan kegiatan masih berupa placeholder menunggu informasi resmi dari pengelola.',
+            'is_placeholder' => false,
+            'catatan_placeholder' => 'Profil resmi Perpustakaan Desa Kampung Taman Barang telah terisi lengkap.',
             'identitas' => [
                 'status_lembaga' => 'Perpustakaan Desa / Bagian Pengembangan Kampung Literasi',
                 'tahun_berdiri' => 'Diresmikan tahun 2022',
@@ -28,11 +28,12 @@ class LibrarySampleData
             'sejarah' => [
                 'Perpustakaan Desa Kampung Taman Barang berdiri sejak tahun 2022 dari semangat warga dan pegiat literasi Desa Sindangsari untuk menghadirkan ruang belajar, membaca, dan berkarya yang mudah dijangkau masyarakat. Perpustakaan ini turut menjadi bagian dari Kampung Literasi yang diresmikan pada 17 Agustus 2023 bersama Untirta dan Kemenko PMK RI, mendapat dukungan internet dari Untirta pada 29 September 2023, serta kini berkembang menuju layanan perpustakaan digital untuk menumbuhkan budaya literasi sejak dini.',
             ],
-            'visi' => '[Placeholder Visi: Diisi dengan pernyataan visi resmi Perpustakaan Desa Kampung Taman Barang.]',
+            'visi' => 'Menumbuhkan budaya literasi untuk mewujudkan masyarakat cerdas, kreatif, dan berdaya saing.',
             'misi' => [
-                '[Placeholder Misi 1: Menyediakan bahan bacaan yang ramah dan mudah diakses oleh anak sekolah dan masyarakat umum.]',
-                '[Placeholder Misi 2: Menyelenggarakan ruang baca yang nyaman, tenang, dan tertib untuk kegiatan belajar warga.]',
-                '[Placeholder Misi 3: Mengembangkan layanan pencarian buku dan koleksi digital agar mudah ditemukan.]',
+                '1. Menyediakan akses bahan bacaan yang beragam dan berkualitas untuk semua kalangan.',
+                '2. Menyelenggarakan kegiatan literasi, pelatihan, dan program pemberdayaan masyarakat.',
+                '3. Menjadi pusat informasi, diskusi, dan kreativitas masyarakat.',
+                '4. Mendorong partisipasi masyarakat dalam pengelolaan dan pengembangan perpustakaan.',
             ],
             'layanan' => [
                 [
@@ -52,10 +53,10 @@ class LibrarySampleData
                     'deskripsi' => 'Layanan tanya jawab untuk membantu mencari rekomendasi buku dan memeriksa ketersediaan koleksi.',
                 ],
             ],
-            'alamat' => 'Kampung Taman Barang, Desa Sindangsari, Kecamatan Pabuaran, Kabupaten Serang',
+            'alamat' => 'Kampung Taman Barang, RT. 009 RW. 003, Desa Sindangsari, Kecamatan Pabuaran, Kabupaten Serang, Provinsi Banten',
             'kontak' => [
-                'telepon' => '[Placeholder Nomor Telepon / WhatsApp Petugas]',
-                'email' => '[Placeholder Email Resmi Perpustakaan]',
+                'telepon' => '081219742838',
+                'email' => 'Perpustamanbarang@gmail.com',
                 'jam_operasional' => [
                     ['hari' => 'Senin – Jumat', 'waktu' => '10.00 – 19.00 WIB'],
                     ['hari' => 'Sabtu', 'waktu' => '10.00 – 19.00 WIB'],
