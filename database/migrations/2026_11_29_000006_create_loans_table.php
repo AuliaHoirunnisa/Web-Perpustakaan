@@ -11,12 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('loans', function (Blueprint $table) {
+        Schema::create('peminjaman', function (Blueprint $table) {
             $table->id();
             $table->string('id_peminjaman', 40)->unique();
-            $table->foreignId('visitor_id')->constrained('visitors')->cascadeOnDelete();
-            $table->foreignId('book_id')->constrained('books')->restrictOnDelete();
-            $table->foreignId('petugas_id')->nullable()->constrained('users')->nullOnDelete();
+            $table->foreignId('visitor_id')->constrained('pengunjung')->cascadeOnDelete();
+            $table->foreignId('book_id')->constrained('buku')->restrictOnDelete();
+            $table->foreignId('petugas_id')->nullable()->constrained('pengguna')->nullOnDelete();
             $table->date('tanggal_pinjam');
             $table->date('tanggal_kembali_rencana');
             $table->date('tanggal_dikembalikan')->nullable();
@@ -31,6 +31,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('loans');
+        Schema::dropIfExists('peminjaman');
     }
 };

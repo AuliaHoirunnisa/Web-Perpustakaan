@@ -37,8 +37,8 @@ class UserController extends Controller
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'username' => ['required', 'string', 'max:60', Rule::unique('users', 'username')],
-            'email' => ['nullable', 'email', 'max:255', Rule::unique('users', 'email')],
+            'username' => ['required', 'string', 'max:60', Rule::unique('pengguna', 'username')],
+            'email' => ['nullable', 'email', 'max:255', Rule::unique('pengguna', 'email')],
             'role' => ['required', Rule::in(['admin', 'petugas'])],
             'password' => ['required', 'string', 'min:6'],
         ], [

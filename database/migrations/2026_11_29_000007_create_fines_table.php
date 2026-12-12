@@ -11,10 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('fines', function (Blueprint $table) {
+        Schema::create('denda', function (Blueprint $table) {
             $table->id();
             $table->string('id_denda', 40)->unique();
-            $table->foreignId('loan_id')->constrained('loans')->cascadeOnDelete();
+            $table->foreignId('loan_id')->constrained('peminjaman')->cascadeOnDelete();
             $table->unsignedInteger('hari_terlambat')->default(0);
             $table->unsignedInteger('nominal')->default(0);
             $table->string('status_pembayaran', 30)->default('belum_dibayar')->index();
@@ -29,6 +29,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('fines');
+        Schema::dropIfExists('denda');
     }
 };

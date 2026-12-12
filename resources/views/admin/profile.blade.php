@@ -22,6 +22,27 @@
             </x-form-field>
         </div>
 
+        <div class="rounded-xl border border-kertas-garis bg-kertas-gading/60 p-4 space-y-4">
+            <div>
+                <h3 class="font-serif text-base font-bold text-tinta">Identitas Lembaga &amp; Struktur Pengelola</h3>
+                <p class="text-xs text-tinta-abu">Tampil di kartu Identitas Perpustakaan pada halaman Profil publik.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <x-form-field label="Status Lembaga" for="prof-status-lembaga">
+                    <input id="prof-status-lembaga" name="status_lembaga" type="text" value="{{ old('status_lembaga', $profile['identitas']['status_lembaga'] ?? '') }}" class="input-editorial">
+                </x-form-field>
+                <x-form-field label="Tahun Berdiri" for="prof-tahun-berdiri">
+                    <input id="prof-tahun-berdiri" name="tahun_berdiri" type="text" value="{{ old('tahun_berdiri', $profile['identitas']['tahun_berdiri'] ?? '') }}" class="input-editorial">
+                </x-form-field>
+                <x-form-field label="Nomor Pokok (NPP)" for="prof-npp">
+                    <input id="prof-npp" name="npsn_npp" type="text" value="{{ old('npsn_npp', $profile['identitas']['npsn_npp'] ?? '') }}" class="input-editorial">
+                </x-form-field>
+            </div>
+            <x-form-field label="Struktur Pengelola (Satu baris per jabatan, gunakan format Jabatan: Nama)" for="prof-pengelola">
+                <textarea id="prof-pengelola" name="pengelola" rows="8" class="input-editorial">{{ old('pengelola', $profile['identitas']['pengelola'] ?? '') }}</textarea>
+            </x-form-field>
+        </div>
+
         <x-form-field label="Alamat Lengkap" for="prof-alamat">
             <textarea id="prof-alamat" name="alamat" rows="2" class="input-editorial">{{ old('alamat', $profile['alamat']) }}</textarea>
         </x-form-field>

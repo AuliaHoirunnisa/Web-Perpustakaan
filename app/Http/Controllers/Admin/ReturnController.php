@@ -71,7 +71,7 @@ class ReturnController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'loan_id' => ['required', 'integer', 'exists:loans,id'],
+            'loan_id' => ['required', 'integer', 'exists:peminjaman,id'],
             'tanggal_dikembalikan' => ['required', 'date'],
             'keterangan' => ['nullable', 'string'],
         ], [

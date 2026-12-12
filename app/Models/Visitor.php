@@ -10,6 +10,8 @@ class Visitor extends Model
 {
     use HasFactory;
 
+    protected $table = 'pengunjung';
+
     protected $fillable = [
         'kode',
         'nama',

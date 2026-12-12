@@ -21,13 +21,12 @@ class LibrarySampleData
             'catatan_placeholder' => 'Sejarah singkat, lokasi wilayah, dan jam buka telah diisi. Beberapa data lain seperti visi, misi, nomor telepon, email, dan kegiatan masih berupa placeholder menunggu informasi resmi dari pengelola.',
             'identitas' => [
                 'status_lembaga' => 'Perpustakaan Desa / Bagian Pengembangan Kampung Literasi',
-                'tahun_berdiri' => 'Diresmikan 17 Agustus 2023',
-                'pengelola' => '[Placeholder: Pengelola Perpustakaan Desa Kampung Taman Barang]',
-                'npsn_npp' => '[Placeholder: Nomor Pokok Perpustakaan (NPP) belum diisi]',
+                'tahun_berdiri' => 'Diresmikan tahun 2022',
+                'pengelola' => "Struktur Pengelola (Periode 2024 – 2027)\nPelindung: Kepala Desa Sindangsari — H. Mutai\nPembina: Dinas Perpustakaan dan Kearsipan Kabupaten Serang\nKetua: Hasanudin\nLayanan Pemustaka: Arnawati\nLayanan Teknis: Maulana\nLayanan Teknologi & Informasi: Abu Rizal, Raden Jaya Sugema\nAnggota: Rohmah, Siti Muminah, Hj. Dabsinah, Siti Aminah, Ratnawati, Endah, Sidik, Asrip",
+                'npsn_npp' => '3604283D0000007',
             ],
             'sejarah' => [
-                'Perpustakaan Kampung Taman Barang merupakan bagian dari pengembangan Kampung Literasi yang berada di Desa Sindangsari, Kecamatan Pabuaran, Kabupaten Serang. Kampung Literasi ini diresmikan pada 17 Agustus 2023 melalui kerja sama Universitas Sultan Ageng Tirtayasa (Untirta) dan Kementerian Koordinator Bidang Pembangunan Manusia dan Kebudayaan Republik Indonesia.',
-                'Kehadirannya bertujuan menyediakan ruang belajar dan meningkatkan minat baca masyarakat melalui fasilitas pojok literasi dan perpustakaan desa. Pada 29 September 2023, kawasan ini mendapat dukungan fasilitas internet dari Untirta. Seiring perkembangannya, kegiatan literasi diperluas melalui pengembangan website Kampung Literasi Digital dan perpustakaan digital untuk memudahkan masyarakat mengakses berbagai sumber belajar.',
+                'Perpustakaan Desa Kampung Taman Barang berdiri sejak tahun 2022 dari semangat warga dan pegiat literasi Desa Sindangsari untuk menghadirkan ruang belajar, membaca, dan berkarya yang mudah dijangkau masyarakat. Perpustakaan ini turut menjadi bagian dari Kampung Literasi yang diresmikan pada 17 Agustus 2023 bersama Untirta dan Kemenko PMK RI, mendapat dukungan internet dari Untirta pada 29 September 2023, serta kini berkembang menuju layanan perpustakaan digital untuk menumbuhkan budaya literasi sejak dini.',
             ],
             'visi' => '[Placeholder Visi: Diisi dengan pernyataan visi resmi Perpustakaan Desa Kampung Taman Barang.]',
             'misi' => [

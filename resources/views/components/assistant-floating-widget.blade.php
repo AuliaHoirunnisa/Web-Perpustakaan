@@ -4,6 +4,7 @@
             open: false,
             askUrl: @js(route('public.assistant.ask', [], false)),
             csrfToken: document.querySelector('meta[name=csrf-token]')?.getAttribute('content') || '',
+            mode: 'anak',
             question: '',
             isLoading: false,
             errorMessage: '',
@@ -11,10 +12,20 @@
                 {
                     id: 1,
                     role: 'assistant',
-                    intro: 'Halo! Tulis judul buku atau topik yang ingin dicari, saya bantu cek stok rak & alternatif E-book.',
+                    mode: 'anak',
+                    intro: 'Hai! Pilih Mode Anak atau Mode Umum, lalu tanya judul atau cerita seru yang lagi kamu cari ya!',
                     payload: null,
                 }
             ],
+            setMode(nextMode) {
+                this.mode = nextMode === 'anak' ? 'anak' : 'umum';
+                if (this.messages.length === 1 && !this.messages[0].payload) {
+                    this.messages[0].mode = this.mode;
+                    this.messages[0].intro = this.mode === 'anak'
+                        ? 'Hai! Kamu sedang di Mode Anak. Ketik judul atau cerita seru yang kamu suka ya!'
+                        : 'Halo! Anda sedang di Mode Umum. Ketik judul, penulis, atau topik untuk melihat detail stok & lokasi rak.';
+                }
+            },
             async sendQuestion(text) {
                 const clean = (text || '').trim();
                 if (!clean || this.isLoading) return;
@@ -33,7 +44,7 @@
                             'Accept': 'application/json',
                             'X-CSRF-TOKEN': this.csrfToken,
                         },
-                        body: JSON.stringify({ pertanyaan: clean }),
+                        body: JSON.stringify({ pertanyaan: clean, mode: this.mode }),
                     });
 
                     let data = null;
@@ -47,6 +58,7 @@
                         this.messages.push({
                             id: Date.now() + 1,
                             role: 'assistant',
+                            mode: data.mode || this.mode,
                             intro: data.jawaban_pengantar,
                             payload: data,
                         });
@@ -73,14 +85,22 @@
             x-cloak
             x-transition.origin.bottom.right
             aria-label="Asisten Perpustakaan"
-            class="w-[calc(100vw-2.5rem)] sm:w-[400px] rounded-2xl border-2 border-terakota/40 bg-kertas-putih shadow-buku-hover overflow-hidden flex flex-col max-h-[78vh]"
+            :class="mode === 'anak'
+                ? 'rounded-3xl border-[3px] border-tanah bg-[#FFFDF7]'
+                : 'rounded-xl border border-pinus/40 bg-white'"
+            class="w-[calc(100vw-2.5rem)] sm:w-[410px] shadow-buku-hover overflow-hidden flex flex-col max-h-[78vh] transition-all"
         >
-            <div class="bg-langit-dark text-white px-4 py-3.5 flex items-center justify-between gap-2 border-b-2 border-tanah">
+            <div
+                :class="mode === 'anak'
+                    ? 'bg-gradient-to-r from-[#EE6C45] to-[#F4A62A] border-tanah'
+                    : 'bg-gradient-to-r from-[#134E42] to-[#1D4E6E] border-pinus-gelap'"
+                class="text-white px-4 py-3.5 flex items-center justify-between gap-2 border-b-2 transition-colors"
+            >
                 <div class="flex items-center gap-2.5 min-w-0">
                     <img src="{{ asset('images/petra-avatar.png') }}" alt="Petra" class="h-11 w-11 shrink-0 object-contain drop-shadow-sm">
                     <div class="min-w-0">
                         <h2 class="font-serif text-base font-bold text-white leading-tight">Tanya Petra</h2>
-                        <p class="text-[11px] font-medium text-white/90 truncate">Asisten Perpustakaan &bull; Cek buku &amp; E-book</p>
+                        <p class="text-[11px] font-medium text-white/90 truncate" x-text="mode === 'anak' ? 'Mode Anak • Bahasa Santai & Ceria' : 'Mode Umum • Info Lengkap'"></p>
                     </div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
@@ -103,23 +123,55 @@
                 </div>
             </div>
 
-            <div class="bg-tanah-soft/75 border-b border-kertas-garis px-3.5 py-2 flex flex-wrap gap-1.5">
-                <button type="button" @click="sendQuestion('Ada buku tentang hewan?')" class="rounded-lg border border-tanah/50 bg-white px-2.5 py-1 text-xs font-bold text-tinta hover:border-pinus">
-                    Buku hewan
-                </button>
-                <button type="button" @click="sendQuestion('Ada buku cerita anak?')" class="rounded-lg border border-tanah/50 bg-white px-2.5 py-1 text-xs font-bold text-tinta hover:border-pinus">
-                    Cerita anak
-                </button>
-                <button type="button" @click="sendQuestion('Ada buku budidaya atau pertanian?')" class="rounded-lg border border-tanah/50 bg-white px-2.5 py-1 text-xs font-bold text-tinta hover:border-pinus">
-                    Pertanian
-                </button>
+            <div
+                :class="mode === 'anak' ? 'bg-tanah-soft/80' : 'bg-pinus-soft/65'"
+                class="border-b border-kertas-garis px-3.5 py-2.5 space-y-2 transition-colors"
+            >
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-extrabold text-tinta-abu uppercase tracking-wider">Mode Bahasa:</span>
+                    <div class="inline-flex rounded-lg bg-white p-0.5 border border-kertas-garis">
+                        <button
+                            type="button"
+                            @click="setMode('anak')"
+                            :class="mode === 'anak' ? 'bg-terakota text-white' : 'text-tinta-abu hover:text-tinta'"
+                            class="rounded-md px-2.5 py-1 text-[11px] font-extrabold transition-colors"
+                        >
+                            Mode Anak
+                        </button>
+                        <button
+                            type="button"
+                            @click="setMode('umum')"
+                            :class="mode === 'umum' ? 'bg-pinus text-white' : 'text-tinta-abu hover:text-tinta'"
+                            class="rounded-md px-2.5 py-1 text-[11px] font-extrabold transition-colors"
+                        >
+                            Mode Umum
+                        </button>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                    <button type="button" @click="sendQuestion(mode === 'anak' ? 'Mau baca buku yang seru dong!' : 'Ada buku tentang budidaya atau pertanian?')" class="rounded-lg border border-tanah/50 bg-white px-2.5 py-1 text-xs font-bold text-tinta hover:border-pinus" x-text="mode === 'anak' ? 'Buku seru' : 'Pertanian'"></button>
+                    <button type="button" @click="sendQuestion('Ada buku tentang hewan?')" class="rounded-lg border border-tanah/50 bg-white px-2.5 py-1 text-xs font-bold text-tinta hover:border-pinus">
+                        Buku hewan
+                    </button>
+                    <button type="button" @click="sendQuestion(mode === 'anak' ? 'Ada cerita anak atau dongeng?' : 'Ada buku wawasan sejarah?')" class="rounded-lg border border-tanah/50 bg-white px-2.5 py-1 text-xs font-bold text-tinta hover:border-pinus" x-text="mode === 'anak' ? 'Cerita anak' : 'Sejarah'"></button>
+                </div>
             </div>
 
-            <div x-ref="miniFeed" class="flex-1 p-3.5 space-y-3.5 overflow-y-auto bg-kertas max-h-[340px]">
+            <div
+                x-ref="miniFeed"
+                :class="mode === 'anak' ? 'bg-[#FFF9E8]' : 'bg-[#F2F6F5]'"
+                class="flex-1 p-3.5 space-y-3.5 overflow-y-auto max-h-[340px] transition-colors"
+            >
                 <template x-for="msg in messages" :key="msg.id">
                     <div>
                         <template x-if="msg.role === 'user'">
-                            <div class="ml-8 rounded-xl border border-pinus/30 bg-pinus-soft px-3.5 py-2.5 text-sm font-bold text-tinta" x-text="msg.text"></div>
+                            <div
+                                :class="mode === 'anak'
+                                    ? 'rounded-2xl border-2 border-terakota/40 bg-[#FFE9C7]'
+                                    : 'rounded-xl border border-pinus/30 bg-[#EAF4F1]'"
+                                class="ml-8 px-3.5 py-2.5 text-sm font-bold text-tinta"
+                                x-text="msg.text"
+                            ></div>
                         </template>
                         <template x-if="msg.role === 'assistant'">
                             <div class="space-y-2 border-l-4 border-tanah pl-3">

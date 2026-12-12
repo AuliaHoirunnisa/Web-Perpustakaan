@@ -62,12 +62,11 @@
     >
         <div class="h-16 px-4 border-b border-kertas-garis flex items-center justify-between gap-2">
             <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 min-w-0">
-                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-pinus text-kertas-putih" aria-hidden="true">
-                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v18H6.5A2.5 2.5 0 0 1 4 18.5v-13Z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v18h5.5A2.5 2.5 0 0 0 20 18.5v-13Z" />
-                    </svg>
-                </span>
+                <img
+                    src="{{ asset('images/logo-perpustakaan.png') }}"
+                    alt="Logo Perpusdes Taman Barang"
+                    class="h-9 w-9 shrink-0 object-contain"
+                >
                 <span x-show="!sidebarCollapsed" class="truncate">
                     <span class="block font-serif text-sm font-semibold text-tinta leading-tight">Perpusdes Taman Barang</span>
                     <span class="block text-[11px] text-tinta-abu">Panel Pengelola</span>

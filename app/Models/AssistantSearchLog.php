@@ -9,6 +9,8 @@ class AssistantSearchLog extends Model
 {
     use HasFactory;
 
+    protected $table = 'riwayat_pencarian_asisten';
+
     protected $fillable = [
         'tanggal',
         'pertanyaan',

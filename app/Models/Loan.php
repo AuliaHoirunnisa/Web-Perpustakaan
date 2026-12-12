@@ -11,6 +11,8 @@ class Loan extends Model
 {
     use HasFactory;
 
+    protected $table = 'peminjaman';
+
     protected $fillable = [
         'id_peminjaman',
         'visitor_id',

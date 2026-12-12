@@ -19,7 +19,7 @@ class AuthController extends Controller
         $profile = LibrarySampleData::profile();
 
         try {
-            if (Schema::hasTable('library_profiles')) {
+            if (Schema::hasTable('profil_perpustakaan')) {
                 $dbProfile = LibraryProfile::first();
                 if ($dbProfile) {
                     $profile['nama'] = $dbProfile->nama;

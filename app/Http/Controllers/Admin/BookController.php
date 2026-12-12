@@ -72,7 +72,7 @@ class BookController extends Controller
                 'required',
                 'string',
                 'max:40',
-                Rule::unique('books', 'kode_buku')->ignore($book?->id),
+                Rule::unique('buku', 'kode_buku')->ignore($book?->id),
             ],
             'isbn' => ['nullable', 'string', 'max:32'],
             'judul' => ['required', 'string', 'max:255'],

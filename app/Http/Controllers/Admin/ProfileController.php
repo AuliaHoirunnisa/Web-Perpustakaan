@@ -21,6 +21,7 @@ class ProfileController extends Controller
             'nama' => $record->nama,
             'singkatan' => $record->singkatan ?? $fallback['singkatan'],
             'tagline' => $record->tagline ?? '',
+            'identitas' => array_replace($fallback['identitas'], $record->identitas ?? []),
             'alamat' => $record->alamat ?? '',
             'visi' => $record->visi ?? '',
             'misi' => $record->misi ?? [],
@@ -43,6 +44,10 @@ class ProfileController extends Controller
         $validated = $request->validate([
             'nama' => ['required', 'string', 'max:255'],
             'tagline' => ['nullable', 'string', 'max:255'],
+            'status_lembaga' => ['nullable', 'string', 'max:255'],
+            'tahun_berdiri' => ['nullable', 'string', 'max:255'],
+            'pengelola' => ['nullable', 'string'],
+            'npsn_npp' => ['nullable', 'string', 'max:100'],
             'alamat' => ['nullable', 'string'],
             'telepon' => ['nullable', 'string', 'max:60'],
             'email' => ['nullable', 'string', 'max:120'],
@@ -84,9 +89,26 @@ class ProfileController extends Controller
             $profile->foto_gedung = $request->file('foto_gedung')->store('profile', 'public');
         }
 
+        $existingIdentitas = array_replace($fallback['identitas'], $profile->identitas ?? []);
+        $identitas = [
+            'status_lembaga' => array_key_exists('status_lembaga', $validated) && filled($validated['status_lembaga'])
+                ? trim((string) $validated['status_lembaga'])
+                : $existingIdentitas['status_lembaga'],
+            'tahun_berdiri' => array_key_exists('tahun_berdiri', $validated) && filled($validated['tahun_berdiri'])
+                ? trim((string) $validated['tahun_berdiri'])
+                : $existingIdentitas['tahun_berdiri'],
+            'pengelola' => array_key_exists('pengelola', $validated) && filled($validated['pengelola'])
+                ? trim((string) preg_replace("/\r\n|\r/", "\n", (string) $validated['pengelola']))
+                : $existingIdentitas['pengelola'],
+            'npsn_npp' => array_key_exists('npsn_npp', $validated) && filled($validated['npsn_npp'])
+                ? trim((string) $validated['npsn_npp'])
+                : $existingIdentitas['npsn_npp'],
+        ];
+
         $profile->fill([
             'nama' => $validated['nama'],
             'tagline' => $validated['tagline'] ?? null,
+            'identitas' => $identitas,
             'alamat' => $validated['alamat'] ?? null,
             'telepon' => $validated['telepon'] ?? null,
             'email' => $validated['email'] ?? null,

@@ -87,7 +87,7 @@ class AdminCrudAndCirculationTest extends TestCase
         $this->assertSame(5, $book->fresh()->stok);
 
         $this->delete("/admin/buku/{$book->id}")->assertRedirect(route('admin.books'));
-        $this->assertDatabaseMissing('books', ['id' => $book->id]);
+        $this->assertDatabaseMissing('buku', ['id' => $book->id]);
     }
 
     public function test_ebook_pdf_upload_and_public_streaming(): void
@@ -123,7 +123,7 @@ class AdminCrudAndCirculationTest extends TestCase
         $path = $ebook->file_path;
         $this->delete("/admin/e-book/{$ebook->id}")->assertRedirect(route('admin.ebooks'));
         Storage::disk('public')->assertMissing($path);
-        $this->assertDatabaseMissing('ebooks', ['id' => $ebook->id]);
+        $this->assertDatabaseMissing('ebook', ['id' => $ebook->id]);
     }
 
     public function test_loan_and_return_circulation_updates_stock_and_creates_fine_when_overdue(): void
@@ -215,10 +215,10 @@ class AdminCrudAndCirculationTest extends TestCase
             'tanggal_kembali_rencana' => '2026-12-11',
         ])->assertRedirect(route('admin.loans'));
 
-        $this->assertDatabaseHas('visitors', ['nama' => 'Rafi Pratama']);
+        $this->assertDatabaseHas('pengunjung', ['nama' => 'Rafi Pratama']);
         $visitor = Visitor::where('nama', 'Rafi Pratama')->firstOrFail();
 
-        $this->assertDatabaseHas('loans', [
+        $this->assertDatabaseHas('peminjaman', [
             'visitor_id' => $visitor->id,
             'book_id' => $book->id,
             'status' => 'dipinjam',
@@ -259,7 +259,7 @@ class AdminCrudAndCirculationTest extends TestCase
             'tanggal_donasi' => '2026-11-21',
             'keterangan' => 'Hibah warga',
         ])->assertRedirect(route('admin.donations'));
-        $this->assertDatabaseHas('donations', ['nama_donatur' => 'Karang Taruna', 'jumlah_buku' => 12]);
+        $this->assertDatabaseHas('donasi', ['nama_donatur' => 'Karang Taruna', 'jumlah_buku' => 12]);
 
         // LLM History update
         $log = AssistantSearchLog::create([
@@ -306,7 +306,7 @@ class AdminCrudAndCirculationTest extends TestCase
         $this->assertFalse($newUser->fresh()->is_active);
 
         $this->delete("/admin/pengguna/{$newUser->id}")->assertRedirect(route('admin.users'));
-        $this->assertDatabaseMissing('users', ['id' => $newUser->id]);
+        $this->assertDatabaseMissing('pengguna', ['id' => $newUser->id]);
 
         // Dashboard & Reports + Export CSV + Print
         $this->get('/admin/dashboard')->assertOk();

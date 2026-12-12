@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('ebooks', function (Blueprint $table) {
+        Schema::create('ebook', function (Blueprint $table) {
             $table->id();
             $table->string('kode_ebook', 40)->unique();
             $table->string('judul')->index();
@@ -35,6 +35,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('ebooks');
+        Schema::dropIfExists('ebook');
     }
 };

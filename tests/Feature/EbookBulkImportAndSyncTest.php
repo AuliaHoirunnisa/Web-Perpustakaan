@@ -38,9 +38,9 @@ class EbookBulkImportAndSyncTest extends TestCase
         $this->artisan('ebooks:sync-folder')
             ->assertExitCode(0);
 
-        $this->assertDatabaseCount('ebooks', 2);
+        $this->assertDatabaseCount('ebook', 2);
 
-        $this->assertDatabaseHas('ebooks', [
+        $this->assertDatabaseHas('ebook', [
             'file_path' => 'ebooks/panduan-desa-mandiri.pdf',
             'kategori' => 'Koleksi Digital',
             'status_file' => 'tersedia_pdf',
@@ -48,7 +48,7 @@ class EbookBulkImportAndSyncTest extends TestCase
             'format' => 'PDF',
         ]);
 
-        $this->assertDatabaseHas('ebooks', [
+        $this->assertDatabaseHas('ebook', [
             'file_path' => 'ebooks/cerita-anak/kancil_dan_buaya.pdf',
             'kategori' => 'Cerita Anak',
             'status_file' => 'tersedia_pdf',
@@ -60,7 +60,7 @@ class EbookBulkImportAndSyncTest extends TestCase
         $this->artisan('ebooks:sync-folder')
             ->assertExitCode(0);
 
-        $this->assertDatabaseCount('ebooks', 2);
+        $this->assertDatabaseCount('ebook', 2);
     }
 
     public function test_sync_folder_applies_optional_metadata_manifest(): void
@@ -82,7 +82,7 @@ class EbookBulkImportAndSyncTest extends TestCase
         $this->artisan('ebooks:sync-folder')
             ->assertExitCode(0);
 
-        $this->assertDatabaseHas('ebooks', [
+        $this->assertDatabaseHas('ebook', [
             'file_path' => $relativePath,
             'judul' => 'Kumpulan Dongeng Nusantara',
             'penulis' => 'Kemendikbud RI',
@@ -106,7 +106,7 @@ class EbookBulkImportAndSyncTest extends TestCase
         $response->assertRedirect();
         $response->assertSessionHasNoErrors();
 
-        $this->assertDatabaseHas('ebooks', [
+        $this->assertDatabaseHas('ebook', [
             'file_path' => 'ebooks/sains-populer/roket-air.pdf',
             'cover_path' => 'ebooks/covers/roket-air.jpg',
             'kategori' => 'Sains Populer',

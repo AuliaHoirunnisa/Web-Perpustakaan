@@ -31,7 +31,7 @@ class VisitorController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'kode' => ['nullable', 'string', 'max:30', Rule::unique('visitors', 'kode')],
+            'kode' => ['nullable', 'string', 'max:30', Rule::unique('pengunjung', 'kode')],
             'nama' => ['required', 'string', 'max:255'],
             'jenis_kelamin' => ['required', Rule::in(['Perempuan', 'Laki-laki'])],
             'alamat' => ['required', 'string'],

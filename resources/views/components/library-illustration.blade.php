@@ -64,4 +64,40 @@
         <rect x="38" y="8" width="88" height="24" rx="6" fill="#EA6A47" stroke="#1F292E" stroke-width="2.5"/>
         <path d="M54 8V38L60 32L66 38V8H54Z" fill="#FFFFFF" stroke="#1F292E" stroke-width="2"/>
     </svg>
+@elseif($variant === 'hero-backdrop')
+    {{-- Latar ilustrasi buku & rak beranda bernuansa pinus-emas yang menyatu lembut --}}
+    <svg {{ $attributes->merge(['viewBox' => '0 0 1200 520', 'fill' => 'none', 'aria-hidden' => 'true']) }}>
+        {{-- Lengkungan jendela ruang baca di tengah-belakang --}}
+        <path d="M360 490V215C360 95 468 24 600 24C732 24 840 95 840 215V490" stroke="#9FE0CC" stroke-opacity="0.16" stroke-width="3"/>
+        <circle cx="885" cy="112" r="56" fill="#F4A62A" fill-opacity="0.10"/>
+        <circle cx="885" cy="112" r="34" fill="#F4A62A" fill-opacity="0.14"/>
+
+        {{-- Rak & jajaran buku kiri --}}
+        <g opacity="0.22">
+            <rect x="48" y="340" width="230" height="12" rx="6" fill="#A6E3CF"/>
+            <rect x="68" y="232" width="32" height="108" rx="6" fill="#E3F5EF" stroke="#B7EBDA" stroke-width="2"/>
+            <rect x="106" y="206" width="38" height="134" rx="6" fill="#F4A62A" fill-opacity="0.55" stroke="#FCD78C" stroke-width="2"/>
+            <rect x="150" y="244" width="30" height="96" rx="6" fill="#9FE0CC" stroke="#D2F4E9" stroke-width="2"/>
+            <g transform="rotate(-11 205 280)">
+                <rect x="190" y="220" width="32" height="120" rx="6" fill="#E3F5EF" stroke="#B7EBDA" stroke-width="2"/>
+            </g>
+        </g>
+
+        {{-- Buku terbuka besar dan jajaran buku di sisi kanan --}}
+        <g opacity="0.24">
+            <rect x="915" y="370" width="236" height="12" rx="6" fill="#A6E3CF"/>
+            <path d="M936 336C936 312 958 298 988 298H1028V370H948C940 370 936 364 936 355V336Z" fill="#E3F5EF" stroke="#C5EFE0" stroke-width="2.5"/>
+            <path d="M1120 336C1120 312 1098 298 1068 298H1028V370H1108C1116 370 1120 364 1120 355V336Z" fill="#C7EDE0" stroke="#C5EFE0" stroke-width="2.5"/>
+            <path d="M956 320H1004M956 336H998M1050 320H1098M1050 336H1090" stroke="#155C4D" stroke-width="3" stroke-linecap="round"/>
+            <path d="M1028 298V384L1038 375L1048 384V298H1028Z" fill="#F4A62A"/>
+
+            <rect x="960" y="182" width="112" height="22" rx="6" fill="#9FE0CC" stroke="#D2F4E9" stroke-width="2"/>
+            <rect x="976" y="160" width="84" height="22" rx="6" fill="#F4A62A" fill-opacity="0.6" stroke="#FCD78C" stroke-width="2"/>
+        </g>
+
+        {{-- Aksen bintang literasi halus --}}
+        <path d="M275 112L281 126L295 132L281 138L275 152L269 138L255 132L269 126L275 112Z" fill="#F4A62A" fill-opacity="0.32"/>
+        <circle cx="930" cy="235" r="7" fill="#A6E3CF" fill-opacity="0.32"/>
+        <circle cx="315" cy="402" r="9" fill="#F4A62A" fill-opacity="0.22"/>
+    </svg>
 @endif

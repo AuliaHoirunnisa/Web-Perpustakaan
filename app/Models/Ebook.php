@@ -9,6 +9,8 @@ class Ebook extends Model
 {
     use HasFactory;
 
+    protected $table = 'ebook';
+
     protected $fillable = [
         'kode_ebook',
         'judul',

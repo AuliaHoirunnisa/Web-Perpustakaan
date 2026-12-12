@@ -111,7 +111,7 @@ class EbookController extends Controller
                 'required',
                 'string',
                 'max:40',
-                Rule::unique('ebooks', 'kode_ebook')->ignore($ebook?->id),
+                Rule::unique('ebook', 'kode_ebook')->ignore($ebook?->id),
             ],
             'judul' => ['required', 'string', 'max:255'],
             'penulis' => ['required', 'string', 'max:255'],

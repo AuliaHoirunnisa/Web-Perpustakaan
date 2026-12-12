@@ -56,9 +56,9 @@ class LoanController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'visitor_id' => ['nullable', 'required_without:visitor_name', 'integer', 'exists:visitors,id'],
+            'visitor_id' => ['nullable', 'required_without:visitor_name', 'integer', 'exists:pengunjung,id'],
             'visitor_name' => ['nullable', 'required_without:visitor_id', 'string', 'max:255'],
-            'book_id' => ['required', 'integer', 'exists:books,id'],
+            'book_id' => ['required', 'integer', 'exists:buku,id'],
             'tanggal_pinjam' => ['required', 'date'],
             'tanggal_kembali_rencana' => ['required', 'date', 'after_or_equal:tanggal_pinjam'],
             'keterangan' => ['nullable', 'string'],

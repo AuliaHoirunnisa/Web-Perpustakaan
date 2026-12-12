@@ -2,13 +2,18 @@
     <div
         x-data="{
             ebooks: @js($ebooks),
-            search: '',
+            search: @js($initialSearch ?? ''),
             selectedCategory: 'semua',
             sortBy: 'judul_asc',
+            currentPage: 1,
+            perPage: 24,
             detailModal: false,
             readerModal: false,
             activeEbook: null,
             init() {
+                this.$watch('search', () => { this.currentPage = 1; });
+                this.$watch('selectedCategory', () => { this.currentPage = 1; });
+                this.$watch('sortBy', () => { this.currentPage = 1; });
                 const initialDetail = @js($selectedId);
                 if (initialDetail) {
                     const found = this.ebooks.find(item => String(item.id) === String(initialDetail));
@@ -16,6 +21,34 @@
                         this.openDetail(found);
                     }
                 }
+            },
+            get totalPages() {
+                return Math.max(1, Math.ceil(this.filteredEbooks.length / this.perPage));
+            },
+            get pageItems() {
+                const total = this.totalPages;
+                const current = this.currentPage;
+                if (total <= 7) {
+                    return Array.from({ length: total }, (_, i) => i + 1);
+                }
+                if (current <= 3) {
+                    return [1, 2, 3, 4, '...', total];
+                }
+                if (current >= total - 2) {
+                    return [1, '...', total - 3, total - 2, total - 1, total];
+                }
+                return [1, '...', current - 1, current, current + 1, '...', total];
+            },
+            get visibleEbooks() {
+                const start = (this.currentPage - 1) * this.perPage;
+                return this.filteredEbooks.slice(start, start + this.perPage);
+            },
+            goToPage(page) {
+                if (typeof page !== 'number') return;
+                this.currentPage = Math.min(this.totalPages, Math.max(1, page));
+                this.$nextTick(() => {
+                    document.getElementById('ebook-filter-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
             },
             get filteredEbooks() {
                 const q = this.search.trim().toLowerCase();
@@ -51,20 +84,21 @@
                 this.search = '';
                 this.selectedCategory = 'semua';
                 this.sortBy = 'judul_asc';
+                this.currentPage = 1;
             }
         }"
-        class="pb-16"
+        class="pb-16 paper-dots"
     >
         {{-- Header Rak Digital Cerah --}}
-        <section class="bg-tanah text-tinta border-b-4 border-terakota">
+        <section class="hero-tanah-pattern text-tinta border-b-4 border-terakota">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-10 sm:py-14 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                 <div class="md:col-span-8 space-y-3">
                     <div class="flex flex-wrap items-center gap-2.5">
-                        <span class="rounded-full bg-white px-4 py-1 text-xs font-extrabold uppercase tracking-wider text-tinta">
+                        <span class="rounded-full bg-white px-4 py-1 text-xs font-extrabold uppercase tracking-wider text-tinta shadow-sm">
                             Rak Koleksi Digital
                         </span>
                         <span class="rounded-full bg-tinta/10 px-3.5 py-1 text-xs font-bold text-tinta">
-                            Akses Terbuka &bull; Baca Penuh di Browser
+                            {{ count($ebooks) }} Koleksi &bull; Siap Baca Penuh di Browser
                         </span>
                     </div>
                     <h1 class="font-serif text-3xl sm:text-5xl font-bold text-tinta">
@@ -80,10 +114,11 @@
                     </div>
                 </div>
             </div>
+
         </section>
 
         {{-- Kontrol Pencarian, Filter Kategori, dan Urutan --}}
-        <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 pt-8 space-y-5">
+        <section id="ebook-filter-section" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 pt-8 space-y-5">
             <div class="surface-card p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
                 <div class="md:col-span-5">
                     <label for="ebook-search" class="block text-xs font-extrabold uppercase tracking-wide text-tinta-abu mb-1.5">
@@ -122,26 +157,46 @@
                 </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-2 text-base font-semibold text-tinta-abu">
-                <p>
-                    Menampilkan <strong class="text-tinta" x-text="filteredEbooks.length"></strong> dari <span x-text="ebooks.length"></span> E-book.
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+                <p class="text-sm sm:text-base font-semibold text-tinta-abu">
+                    <template x-if="filteredEbooks.length > 0">
+                        <span>
+                            Menampilkan
+                            <strong class="text-tinta" x-text="((currentPage - 1) * perPage) + 1"></strong>–<strong class="text-tinta" x-text="Math.min(currentPage * perPage, filteredEbooks.length)"></strong>
+                            dari <strong class="text-tinta" x-text="filteredEbooks.length"></strong> E-book.
+                        </span>
+                    </template>
+                    <template x-if="filteredEbooks.length === 0">
+                        <span>Menampilkan <strong class="text-tinta">0</strong> E-book.</span>
+                    </template>
                 </p>
-                <button
-                    type="button"
-                    x-show="search || selectedCategory !== 'semua'"
-                    @click="resetFilters()"
-                    class="text-sm font-bold text-terakota-dark underline underline-offset-4 hover:text-terakota"
-                >
-                    Reset filter
-                </button>
+
+                <div class="flex flex-wrap items-center gap-4">
+                    <a
+                        x-show="search.trim().length > 0"
+                        x-cloak
+                        :href="`{{ route('public.assistant') }}?pertanyaan=${encodeURIComponent(search.trim())}`"
+                        class="text-sm font-bold text-pinus-dark underline underline-offset-4 hover:text-pinus"
+                    >
+                        Cek buku fisik di Tanya Petra &rarr;
+                    </a>
+                    <button
+                        type="button"
+                        x-show="search || selectedCategory !== 'semua'"
+                        @click="resetFilters()"
+                        class="text-sm font-bold text-terakota-dark underline underline-offset-4 hover:text-terakota"
+                    >
+                        Reset filter
+                    </button>
+                </div>
             </div>
         </section>
 
         {{-- Rak Koleksi E-book --}}
-        <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 pt-6">
+        <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 pt-6 space-y-6">
             <div x-show="filteredEbooks.length > 0" class="bookshelf-plank pb-8">
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <template x-for="ebook in filteredEbooks" :key="ebook.id">
+                    <template x-for="ebook in visibleEbooks" :key="ebook.id">
                         <article class="group surface-card overflow-hidden flex flex-col justify-between transition-all hover:shadow-buku-hover hover:-translate-y-1">
                             <div class="p-5 sm:p-6 flex gap-4 sm:gap-5">
                                 <div class="relative w-28 h-40 shrink-0 rounded-r-xl rounded-l-sm border border-tinta/15 overflow-hidden shadow-buku bg-kertas-gading">
@@ -210,6 +265,60 @@
                     </template>
                 </div>
             </div>
+
+            {{-- Paginasi Angka Tunggal di Bawah Daftar E-book --}}
+            <nav
+                x-show="totalPages > 1"
+                x-cloak
+                aria-label="Navigasi halaman koleksi E-book"
+                class="flex flex-wrap items-center justify-center gap-2 pt-2"
+            >
+                <button
+                    type="button"
+                    @click="goToPage(currentPage - 1)"
+                    :disabled="currentPage === 1"
+                    aria-label="Halaman sebelumnya"
+                    class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-kertas-garis bg-kertas-putih text-tinta transition-colors hover:bg-kertas-gading disabled:opacity-40 disabled:cursor-not-allowed"
+                >
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M15.5 5.5 9 12l6.5 6.5V5.5Z" />
+                    </svg>
+                </button>
+
+                <template x-for="(item, idx) in pageItems" :key="`${item}-${idx}`">
+                    <div>
+                        <template x-if="item === '...'">
+                            <span class="inline-flex h-9 min-w-[2.25rem] items-center justify-center rounded-xl border border-kertas-garis bg-kertas-putih px-2 text-sm font-bold text-tinta-abu select-none">
+                                ...
+                            </span>
+                        </template>
+                        <template x-if="item !== '...'">
+                            <button
+                                type="button"
+                                @click="goToPage(item)"
+                                :aria-current="currentPage === item ? 'page' : false"
+                                :class="currentPage === item
+                                    ? 'bg-pinus border-pinus text-white shadow-sm'
+                                    : 'bg-kertas-putih border-kertas-garis text-tinta hover:bg-kertas-gading'"
+                                class="inline-flex h-9 min-w-[2.25rem] items-center justify-center rounded-xl border px-2.5 text-sm font-bold transition-colors"
+                                x-text="item"
+                            ></button>
+                        </template>
+                    </div>
+                </template>
+
+                <button
+                    type="button"
+                    @click="goToPage(currentPage + 1)"
+                    :disabled="currentPage === totalPages"
+                    aria-label="Halaman berikutnya"
+                    class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-kertas-garis bg-kertas-putih text-tinta transition-colors hover:bg-kertas-gading disabled:opacity-40 disabled:cursor-not-allowed"
+                >
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M8.5 5.5 15 12l-6.5 6.5V5.5Z" />
+                    </svg>
+                </button>
+            </nav>
 
             <div x-show="filteredEbooks.length === 0" x-cloak>
                 <x-empty-state

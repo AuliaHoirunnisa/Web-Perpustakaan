@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('assistant_search_logs', function (Blueprint $table) {
+        Schema::create('riwayat_pencarian_asisten', function (Blueprint $table) {
             $table->id();
             $table->date('tanggal')->index();
             $table->text('pertanyaan');
@@ -29,6 +29,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('assistant_search_logs');
+        Schema::dropIfExists('riwayat_pencarian_asisten');
     }
 };

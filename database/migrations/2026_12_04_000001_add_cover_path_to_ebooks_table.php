@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('ebooks', function (Blueprint $table) {
+        Schema::table('ebook', function (Blueprint $table) {
             $table->string('cover_path')->nullable()->after('file_path');
         });
     }
@@ -21,7 +21,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('ebooks', function (Blueprint $table) {
+        Schema::table('ebook', function (Blueprint $table) {
             $table->dropColumn('cover_path');
         });
     }

@@ -21,13 +21,23 @@ class PublicLibraryController extends Controller
     {
         $profile = LibrarySampleData::profile();
         $books = LibrarySampleData::books();
+        $featuredEbooks = [];
+        $stats = [
+            'books' => count($books),
+            'ebooks' => count(LibrarySampleData::ebooks()),
+        ];
 
         try {
-            if (Schema::hasTable('library_profiles')) {
+            if (Schema::hasTable('profil_perpustakaan')) {
                 $profile = LibraryProfile::currentOrFallback();
             }
 
-            if (Schema::hasTable('books')) {
+            if (Schema::hasTable('buku')) {
+                $totalBooks = Book::count();
+                if ($totalBooks > 0) {
+                    $stats['books'] = $totalBooks;
+                }
+
                 $dbBooks = Book::orderByDesc('stok')->orderBy('judul')->take(6)->get();
                 if ($dbBooks->isNotEmpty()) {
                     $books = $dbBooks->map(fn (Book $b) => [
@@ -46,6 +56,27 @@ class PublicLibraryController extends Controller
                     ])->all();
                 }
             }
+
+            if (Schema::hasTable('ebook')) {
+                $totalEbooks = Ebook::count();
+                if ($totalEbooks > 0) {
+                    $stats['ebooks'] = $totalEbooks;
+                }
+
+                $dbFeatured = Ebook::where('status_file', 'tersedia_pdf')
+                    ->whereNotNull('cover_path')
+                    ->orderByDesc('id')
+                    ->take(6)
+                    ->get();
+
+                $featuredEbooks = $dbFeatured->map(fn (Ebook $e) => [
+                    'id' => $e->id,
+                    'judul' => $e->judul,
+                    'penulis' => $e->penulis,
+                    'kategori' => $e->kategori,
+                    'cover_url' => route('public.ebooks.cover', $e),
+                ])->all();
+            }
         } catch (Throwable) {
             // Gunakan fallback contoh bila database belum siap
         }
@@ -53,6 +84,8 @@ class PublicLibraryController extends Controller
         return view('public.home', [
             'profile' => $profile,
             'books' => $books,
+            'featuredEbooks' => $featuredEbooks,
+            'stats' => $stats,
             'quickQuestions' => LibrarySampleData::assistantQuickQuestions(),
         ]);
     }
@@ -62,7 +95,7 @@ class PublicLibraryController extends Controller
         $profile = LibrarySampleData::profile();
 
         try {
-            if (Schema::hasTable('library_profiles')) {
+            if (Schema::hasTable('profil_perpustakaan')) {
                 $profile = LibraryProfile::currentOrFallback();
             }
         } catch (Throwable) {
@@ -79,7 +112,7 @@ class PublicLibraryController extends Controller
         $ebooks = LibrarySampleData::ebooks();
 
         try {
-            if (Schema::hasTable('ebooks')) {
+            if (Schema::hasTable('ebook')) {
                 $dbEbooks = Ebook::orderBy('judul')->get();
                 if ($dbEbooks->isNotEmpty()) {
                     $ebooks = $dbEbooks->map(fn (Ebook $e) => [
@@ -111,6 +144,7 @@ class PublicLibraryController extends Controller
             'ebooks' => $ebooks,
             'categories' => $categories,
             'selectedId' => $request->query('detail'),
+            'initialSearch' => (string) $request->query('q', ''),
         ]);
     }
 
@@ -161,12 +195,15 @@ class PublicLibraryController extends Controller
     {
         $validated = $request->validate([
             'pertanyaan' => ['required', 'string', 'min:2', 'max:500'],
+            'mode' => ['nullable', 'string', 'in:anak,umum'],
         ], [
             'pertanyaan.required' => 'Silakan tulis pertanyaan atau judul buku terlebih dahulu.',
             'pertanyaan.min' => 'Pertanyaan terlalu singkat.',
+            'mode.in' => 'Mode asisten harus bernilai anak atau umum.',
         ]);
 
-        $result = $assistantService->answer($validated['pertanyaan']);
+        $mode = $validated['mode'] ?? 'umum';
+        $result = $assistantService->answer($validated['pertanyaan'], $mode);
 
         return response()->json($result);
     }

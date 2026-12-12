@@ -7,7 +7,13 @@
         <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/15">
             <div class="md:col-span-5 space-y-4">
                 <div class="flex items-center gap-4">
-                    <x-library-illustration variant="books-stack" class="w-24 h-auto shrink-0" />
+                    <span class="inline-flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-kertas-putih p-2 shadow-sm">
+                        <img
+                            src="{{ asset('images/logo-perpustakaan.png') }}"
+                            alt="Logo {{ $profile['nama'] }}"
+                            class="h-full w-full object-contain"
+                        >
+                    </span>
                     <div>
                         <p class="font-serif text-xl font-bold text-white">
                             {{ $profile['nama'] }}

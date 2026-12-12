@@ -10,6 +10,8 @@ class Fine extends Model
 {
     use HasFactory;
 
+    protected $table = 'denda';
+
     protected $fillable = [
         'id_denda',
         'loan_id',

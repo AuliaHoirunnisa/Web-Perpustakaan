@@ -9,6 +9,8 @@ class Donation extends Model
 {
     use HasFactory;
 
+    protected $table = 'donasi';
+
     protected $fillable = [
         'nama_donatur',
         'judul_buku',

@@ -4,9 +4,10 @@
         ['label' => 'Profil', 'route' => 'public.profile', 'active' => request()->routeIs('public.profile'), 'activeClass' => 'bg-langit text-white'],
         ['label' => 'Koleksi E-book', 'route' => 'public.ebooks', 'active' => request()->routeIs('public.ebooks*'), 'activeClass' => 'bg-tanah text-tinta'],
     ];
+    $openStatus = \App\Models\LibraryProfile::openStatusNow();
 @endphp
 
-<header x-data="{ mobileMenuOpen: false }" class="sticky top-0 z-30 border-b border-kertas-garis bg-kertas-putih shadow-sm">
+<header x-data="{ mobileMenuOpen: false }" class="sticky top-0 z-30 border-b border-kertas-garis/80 bg-kertas-putih/95 backdrop-blur-md shadow-sm">
     {{-- Pita warna cerah di atas navbar --}}
     <div class="h-1.5 w-full flex" aria-hidden="true">
         <div class="flex-1 bg-pinus"></div>
@@ -18,13 +19,12 @@
 
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <div class="flex h-20 items-center justify-between gap-4">
-            <a href="{{ route('public.home') }}" class="flex items-center gap-3.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-pinus rounded-xl px-1 py-1">
-                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-tanah text-tinta shadow-sm transition-transform group-hover:-rotate-3" aria-hidden="true">
-                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v18H6.5A2.5 2.5 0 0 1 4 18.5v-13Z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v18h5.5A2.5 2.5 0 0 0 20 18.5v-13Z" />
-                    </svg>
-                </span>
+            <a href="{{ route('public.home') }}" class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-pinus rounded-xl px-1 py-1">
+                <img
+                    src="{{ asset('images/logo-perpustakaan.png') }}"
+                    alt="Logo Perpustakaan Desa Kampung Taman Barang"
+                    class="h-12 w-12 shrink-0 object-contain drop-shadow-sm transition-transform group-hover:scale-105"
+                >
                 <span class="flex flex-col">
                     <span class="font-serif text-lg sm:text-xl font-bold leading-tight text-tinta">
                         Perpustakaan Desa
@@ -35,12 +35,12 @@
                 </span>
             </a>
 
-            <nav aria-label="Navigasi Pengunjung" class="hidden md:flex items-center gap-2">
+            <nav aria-label="Navigasi Pengunjung" class="hidden md:flex items-center gap-1.5 lg:gap-2">
                 @foreach($navItems as $item)
                     <a
                         href="{{ route($item['route']) }}"
                         @class([
-                            'px-4 py-2.5 rounded-xl text-sm lg:text-base font-bold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-pinus',
+                            'px-3.5 lg:px-4 py-2 rounded-xl text-sm lg:text-base font-bold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-pinus whitespace-nowrap',
                             $item['activeClass'] => $item['active'],
                             'text-tinta-abu hover:text-tinta hover:bg-kertas-gading' => !$item['active'],
                         ])
@@ -50,6 +50,31 @@
                     </a>
                 @endforeach
             </nav>
+
+            {{-- Search Bar & Status Buka/Tutup di Pojok Kanan Atas --}}
+            <div class="hidden md:flex items-center gap-2.5 shrink-0">
+                <form
+                    action="{{ route('public.ebooks') }}"
+                    method="GET"
+                    role="search"
+                    aria-label="Pencarian cepat koleksi perpustakaan"
+                    class="flex items-center w-48 lg:w-56 rounded-xl border border-kertas-garis bg-kertas px-3 py-1.5 transition-all focus-within:border-pinus focus-within:bg-white focus-within:ring-2 focus-within:ring-pinus/20"
+                >
+                    <svg class="h-4 w-4 shrink-0 text-tinta-abu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7" />
+                        <path stroke-linecap="round" d="m20 20-3.5-3.5" />
+                    </svg>
+                    <input
+                        type="search"
+                        name="q"
+                        value="{{ request('q') }}"
+                        placeholder="Cari buku atau dongeng..."
+                        class="w-full border-0 bg-transparent px-2 py-0.5 text-sm font-medium text-tinta placeholder:text-tinta-abu/75 focus:outline-none focus:ring-0"
+                    >
+                </form>
+
+                <x-open-status-badge :status="$openStatus" class="py-1.5" />
+            </div>
 
             <button
                 type="button"
@@ -69,6 +94,24 @@
         </div>
 
         <div id="navigasi-mobile" x-show="mobileMenuOpen" x-cloak class="md:hidden border-t border-kertas-garis py-3 space-y-2">
+            <div class="flex items-center justify-between px-1 pb-1">
+                <span class="text-xs font-bold text-tinta-abu">Status Perpustakaan ({{ $openStatus['today_hours'] }})</span>
+                <x-open-status-badge :status="$openStatus" size="sm" />
+            </div>
+            <form action="{{ route('public.ebooks') }}" method="GET" role="search" class="flex items-center gap-2 rounded-xl border border-kertas-garis bg-kertas px-3 py-2">
+                <svg class="h-4 w-4 shrink-0 text-tinta-abu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <path stroke-linecap="round" d="m20 20-3.5-3.5" />
+                </svg>
+                <input
+                    type="search"
+                    name="q"
+                    value="{{ request('q') }}"
+                    placeholder="Cari buku atau dongeng..."
+                    class="w-full border-0 bg-transparent text-sm font-medium text-tinta placeholder:text-tinta-abu/75 focus:outline-none focus:ring-0"
+                >
+                <button type="submit" class="rounded-lg bg-pinus px-3 py-1 text-xs font-bold text-white">Cari</button>
+            </form>
             @foreach($navItems as $item)
                 <a
                     href="{{ route($item['route']) }}"
