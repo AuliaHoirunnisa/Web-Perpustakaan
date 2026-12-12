@@ -30,9 +30,9 @@
             },
             greetingForMode(mode) {
                 if (mode === 'anak') {
-                    return 'Hai! Lagi mau cari buku cerita atau bacaan apa hari ini? Tulis saja judul atau topik yang kamu mau, nanti Petra bantu carikan.';
+                    return 'Hai! Hari ini lagi pengen baca cerita tentang apa nih? Bilang aja ke Petra ya!';
                 }
-                return 'Halo, selamat datang. Ketik judul buku, nama penulis, atau topik bacaan untuk mengecek stok, kode buku, dan letak raknya.';
+                return 'Halo! Lagi cari buku apa hari ini? Sebutin aja judul atau topiknya, biar saya bantu cek di perpustakaan.';
             },
             init() {
                 try {
@@ -99,7 +99,19 @@
             },
             loadConversation(conv) {
                 this.activeConversationId = conv.id;
-                this.messages = Array.isArray(conv.messages) ? [...conv.messages] : [];
+                const rawMessages = Array.isArray(conv.messages) ? [...conv.messages] : [];
+                this.messages = rawMessages.map((msg, idx) => {
+                    if (idx === 0 && msg.role === 'assistant' && !msg.payload) {
+                        const mode = rawMessages.length === 1 ? this.userMode : (msg.mode || this.userMode);
+                        return {
+                            ...msg,
+                            mode,
+                            time: mode === 'anak' ? 'Mode Anak' : 'Mode Umum',
+                            intro: this.greetingForMode(mode),
+                        };
+                    }
+                    return msg;
+                });
                 this.errorMessage = '';
                 this.sidebarOpen = false;
             },
@@ -238,8 +250,8 @@
                         <p
                             class="text-sm sm:text-lg font-medium leading-relaxed text-white/95"
                             x-text="userMode === 'anak'
-                                ? 'Mau cari buku cerita atau komik seru? Tulis saja yang lagi kamu cari, nanti Petra carikan bukunya di rak.'
-                                : 'Cari informasi ketersediaan buku, kode katalog, dan letak rak di Perpustakaan Desa Kampung Taman Barang.'"
+                                ? 'Lagi pengen baca cerita seru? Ngobrol aja sama Petra, nanti dicariin bukunya!'
+                                : 'Lagi cari buku atau referensi tertentu? Tanya di sini aja buat cek stok dan letak raknya.'"
                         ></p>
                     </div>
                 </div>
@@ -535,9 +547,10 @@
                     </template>
 
                     <div x-show="isLoading" x-cloak class="border-l-4 border-pinus pl-4 sm:pl-5 py-2" role="status" aria-live="polite">
-                        <p class="text-base font-bold text-pinus-dark">
-                            Petra lagi mencarikan buku dan cerita yang cocok buat kamu...
-                        </p>
+                        <p
+                            class="text-base font-bold text-pinus-dark"
+                            x-text="userMode === 'anak' ? 'Tunggu sebentar ya, Petra lagi cari bukunya di rak...' : 'Sebentar ya, lagi ngecek daftar buku di perpustakaan...'"
+                        ></p>
                     </div>
 
                     <div x-show="errorMessage" x-cloak role="alert" class="rounded-xl border border-status-terbatas/35 bg-status-terbatasBg px-4 py-3 text-sm font-semibold text-status-terbatas" x-text="errorMessage"></div>

@@ -13,7 +13,7 @@
                     id: 1,
                     role: 'assistant',
                     mode: 'anak',
-                    intro: 'Hai! Lagi cari buku apa? Pilih Mode Anak atau Mode Umum, lalu ketik judul atau ceritanya ya.',
+                    intro: 'Hai! Hari ini lagi pengen baca cerita tentang apa nih? Bilang aja ke Petra ya!',
                     payload: null,
                 }
             ],
@@ -22,8 +22,8 @@
                 if (this.messages.length === 1 && !this.messages[0].payload) {
                     this.messages[0].mode = this.mode;
                     this.messages[0].intro = this.mode === 'anak'
-                        ? 'Hai! Ketik judul buku atau cerita yang lagi kamu cari ya.'
-                        : 'Halo, ketik judul buku, penulis, atau topik untuk cek stok dan letak rak.';
+                        ? 'Hai! Hari ini lagi pengen baca cerita tentang apa nih? Bilang aja ke Petra ya!'
+                        : 'Halo! Lagi cari buku apa? Sebutin aja judul atau topiknya di sini ya.';
                 }
             },
             async sendQuestion(text) {
